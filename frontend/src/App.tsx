@@ -101,6 +101,14 @@ function App() {
                   </ProtectedRoute>
                 }
               />
+              <Route
+                path="*"
+                element={
+                  <ProtectedRoute>
+                    <Navigate to="/" replace />
+                  </ProtectedRoute>
+                }
+              />
             </Routes>
           </Suspense>
           <Toaster position="top-right" />
