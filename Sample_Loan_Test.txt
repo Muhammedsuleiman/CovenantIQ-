@@ -1,0 +1,108 @@
+SENIOR SECURED CREDIT AGREEMENT
+
+Between:
+
+TECHVENTURES INDUSTRIES LIMITED (Borrower)
+Registered in Ireland, Company Number IE123456
+
+And:
+
+EUROPEAN COMMERCIAL BANK PLC (Lender)
+United Kingdom
+
+Dated: January 15, 2024
+
+PRINCIPAL LOAN AMOUNT: €15,000,000 (Fifteen Million Euros)
+CURRENCY: EUR
+ORIGINATION DATE: January 15, 2024
+MATURITY DATE: January 15, 2029
+
+INTEREST RATE: EURIBOR + 3.75% per annum
+
+PURPOSE: Working capital and general corporate purposes
+
+========================================
+FINANCIAL COVENANTS
+========================================
+
+1. MAXIMUM LEVERAGE RATIO
+The Borrower shall maintain at all times a ratio of Total Debt to EBITDA not exceeding 3.5:1.0, tested quarterly.
+
+2. MINIMUM INTEREST COVERAGE RATIO
+The Borrower shall maintain a ratio of EBITDA to Interest Expense of not less than 4.0:1.0, tested quarterly.
+
+3. MINIMUM LIQUIDITY
+The Borrower shall maintain unrestricted cash and cash equivalents of not less than €2,000,000 at all times.
+
+4. DEBT SERVICE COVERAGE RATIO
+The Borrower shall maintain a ratio of Cash Flow to Total Debt Service of not less than 1.25:1.0, tested quarterly.
+
+========================================
+ESG COVENANTS (Environmental, Social, Governance)
+========================================
+
+5. CARBON EMISSIONS REDUCTION
+The Borrower shall reduce total Scope 1 and Scope 2 greenhouse gas emissions by at least 5% year-over-year, measured in metric tons of CO2 equivalent. Tested annually.
+
+6. RENEWABLE ENERGY USAGE
+The Borrower shall maintain a minimum of 40% of total energy consumption from renewable sources. Tested annually.
+
+7. BOARD GENDER DIVERSITY
+The Borrower shall maintain at least 30% representation of women on its Board of Directors. Tested annually on December 31.
+
+8. WATER USAGE EFFICIENCY
+The Borrower shall reduce water consumption per unit of production by at least 3% year-over-year. Tested annually.
+
+9. WASTE RECYCLING RATE
+The Borrower shall maintain a minimum waste recycling rate of 60% of total waste generated. Tested annually.
+
+========================================
+OPERATIONAL COVENANTS
+========================================
+
+10. CAPITAL EXPENDITURE LIMITATION
+The Borrower shall not incur capital expenditures exceeding €5,000,000 in any fiscal year without prior written consent from the Lender.
+
+11. DIVIDEND RESTRICTIONS
+The Borrower shall not declare or pay dividends if:
+(a) A Default or Event of Default has occurred, or
+(b) Such payment would cause the Leverage Ratio to exceed 3.0:1.0
+
+12. ADDITIONAL DEBT RESTRICTION
+The Borrower shall not incur additional debt exceeding €3,000,000 without Lender consent.
+
+========================================
+INFORMATION COVENANTS
+========================================
+
+13. FINANCIAL REPORTING
+The Borrower shall deliver:
+(a) Audited annual financial statements within 120 days of fiscal year end
+(b) Unaudited quarterly financial statements within 45 days of each quarter end
+(c) Compliance Certificate within 10 days of each financial statement delivery
+
+14. ESG REPORTING
+The Borrower shall deliver annual ESG reports verified by an independent third party within 90 days of each fiscal year end.
+
+15. NOTICE OF DEFAULT
+The Borrower shall immediately notify the Lender of any Default or Event of Default.
+
+========================================
+EVENTS OF DEFAULT
+========================================
+
+An Event of Default shall occur if:
+(a) The Borrower fails to make any payment when due
+(b) The Borrower breaches any covenant and fails to cure within 30 days
+(c) Any representation or warranty is incorrect in any material respect
+(d) The Borrower becomes insolvent or bankrupt
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+TECHVENTURES INDUSTRIES LIMITED
+By: Sarah O'Connor, Chief Financial Officer
+Date: January 15, 2024
+
+EUROPEAN COMMERCIAL BANK PLC
+By: James Mitchell, Managing Director
+Date: January 15, 2024

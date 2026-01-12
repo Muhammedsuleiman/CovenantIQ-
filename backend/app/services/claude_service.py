@@ -54,7 +54,8 @@ For EACH covenant found, provide:
 4. threshold_value: Numeric threshold if applicable (null if none)
 5. threshold_operator: One of [">", "<", ">=", "<=", "="] or null
 6. measurement_frequency: One of ["monthly", "quarterly", "annually", "on-demand"] or null
-7. esg_category: For ESG covenants, categorize as one of:
+7. current_value: If a recent/current measurement value is mentioned in the document, extract it (null if not mentioned)
+8. esg_category: For ESG covenants, categorize as one of:
    - "carbon_emissions" (for CO2/GHG reduction targets)
    - "renewable_energy" (for clean energy % or capacity)
    - "dei_metrics" (for diversity, equity, inclusion)
@@ -93,7 +94,8 @@ Return ONLY valid JSON in this exact format:
       "threshold_value": number or null,
       "threshold_operator": "string or null",
       "measurement_frequency": "string or null",
-      "esg_category": "string or null"
+      "esg_category": "string or null",
+      "current_value": number or null
     }}
   ]
 }}

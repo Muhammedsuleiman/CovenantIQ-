@@ -72,9 +72,15 @@ async def process_loan_extraction(loan_id: str, file_path: str, db: Session):
         if extraction_result.get('maturity_date'):
             loan.maturity_date = date.fromisoformat(extraction_result['maturity_date'])
 
-        # Create covenant records
+        # Create covenant records and measurements
         covenants_data = extraction_result.get('covenants', [])
         logger.info(f"Creating {len(covenants_data)} covenant records for loan {loan_id}")
+        
+        from app.models.covenant import CovenantMeasurement
+        from app.models.alert import Alert
+        from app.utils.helpers import determine_measurement_status, calculate_distance_to_breach
+        from datetime import datetime
+        
         for cov_data in covenants_data:
             covenant = Covenant(
                 loan_agreement_id=loan.id,
@@ -88,6 +94,56 @@ async def process_loan_extraction(loan_id: str, file_path: str, db: Session):
                 is_active=True
             )
             db.add(covenant)
+            db.flush()  # Flush to get covenant ID
+            
+            # Create initial measurement if current_value exists
+            current_value = cov_data.get('current_value')
+            threshold_value = cov_data.get('threshold_value')
+            threshold_operator = cov_data.get('threshold_operator')
+            
+            if current_value is not None and threshold_value is not None and threshold_operator:
+                # Calculate status
+                status = determine_measurement_status(
+                    float(current_value),
+                    float(threshold_value),
+                    threshold_operator
+                )
+                
+                # Calculate distance to breach
+                distance = calculate_distance_to_breach(
+                    float(current_value),
+                    float(threshold_value),
+                    threshold_operator
+                )
+                
+                # Create measurement
+                measurement = CovenantMeasurement(
+                    covenant_id=covenant.id,
+                    measurement_date=datetime.now().date(),
+                    actual_value=str(current_value),
+                    threshold_value=str(threshold_value),
+                    status=status,
+                    distance_to_breach=distance,
+                    notes="Initial value from document extraction"
+                )
+                db.add(measurement)
+                logger.info(f"  Created measurement for {covenant.covenant_name}: value={current_value}, status={status}")
+                
+                # Create alert if breach or warning
+                if status in ['breach', 'warning']:
+                    severity = 'critical' if status == 'breach' else 'high'
+                    alert = Alert(
+                        covenant_id=covenant.id,
+                        loan_agreement_id=loan.id,
+                        alert_type='breach' if status == 'breach' else 'warning',
+                        severity=severity,
+                        title=f"{'Covenant Breach' if status == 'breach' else 'Covenant Warning'}: {covenant.covenant_name}",
+                        message=f"Current value ({current_value}) {'breaches' if status == 'breach' else 'approaches'} threshold ({threshold_value})",
+                        is_read=False,
+                        is_resolved=False
+                    )
+                    db.add(alert)
+                    logger.info(f"  Created {severity} alert for {covenant.covenant_name}")
         
         loan.ai_extraction_status = "completed"
         db.commit()
