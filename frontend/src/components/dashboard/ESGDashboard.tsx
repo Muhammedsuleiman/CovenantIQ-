@@ -2,7 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Leaf, TrendingDown, Target, Award } from 'lucide-react';
 import api from '../../lib/api';
 import type { Covenant } from '../../types';
-import { ESGCategoryBadge, getESGCategoryInfo } from '../ui/ESGBadge';
+import { ESGCategoryBadge } from '../ui/ESGBadge';
 
 interface ESGDashboardProps {
     userId?: string;
@@ -99,7 +99,6 @@ export function ESGDashboard({ userId }: ESGDashboardProps) {
                 </h3>
                 <div className="grid grid-cols-2 gap-4">
                     {Object.entries(categoryBreakdown).map(([category, count]) => {
-                        const info = getESGCategoryInfo(category);
                         return (
                             <div key={category} className="flex items-center justify-between p-4 bg-gray-50 rounded-lg border border-gray-100">
                                 <div className="flex items-center gap-3">
@@ -133,9 +132,9 @@ export function ESGDashboard({ userId }: ESGDashboardProps) {
                                     </div>
                                 )}
                                 <div className={`px-3 py-1 rounded-full text-xs font-medium ${covenant.latest_status === 'compliant' ? 'bg-green-100 text-green-800' :
-                                        covenant.latest_status === 'warning' ? 'bg-yellow-100 text-yellow-800' :
-                                            covenant.latest_status === 'breach' ? 'bg-red-100 text-red-800' :
-                                                'bg-gray-100 text-gray-800'
+                                    covenant.latest_status === 'warning' ? 'bg-yellow-100 text-yellow-800' :
+                                        covenant.latest_status === 'breach' ? 'bg-red-100 text-red-800' :
+                                            'bg-gray-100 text-gray-800'
                                     }`}>
                                     {covenant.latest_status?.toUpperCase() || 'PENDING'}
                                 </div>
