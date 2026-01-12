@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 import logging
 from app.config import settings
 from app.database import engine, Base
-from app.api.endpoints import auth, loans, covenants, alerts, analytics, user_settings, search
+from app.api.endpoints import auth, loans, covenants, alerts, analytics, user_settings, search, financials
 
 # Configure logging
 logging.basicConfig(
@@ -47,6 +47,7 @@ app.include_router(alerts.router)
 app.include_router(analytics.router)
 app.include_router(user_settings.router)
 app.include_router(search.router)
+app.include_router(financials.router)
 
 # Health check endpoint
 @app.get("/health")

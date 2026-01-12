@@ -20,8 +20,23 @@ export interface LoanAgreement {
     maturity_date: string | null;
     status: string;
     ai_extraction_status: string;
+    ai_extraction_result?: any;
     created_at: string;
     covenant_count?: number;
+}
+
+export interface BorrowerFinancial {
+    id: string;
+    loan_agreement_id: string;
+    reporting_period: string;
+    revenue: number | null;
+    ebitda: number | null;
+    total_debt: number | null;
+    total_assets: number | null;
+    interest_expense: number | null;
+    free_cash_flow: number | null;
+    custom_metrics: any | null;
+    created_at: string;
 }
 
 export interface Covenant {

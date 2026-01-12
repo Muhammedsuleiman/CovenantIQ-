@@ -6,6 +6,8 @@ import type { LoanAgreement, Covenant } from '../types';
 import Layout from '../components/layout/Layout';
 import { Button } from '../components/ui/Button';
 import { CovenantRow } from '../components/loans/CovenantRow';
+import { OverviewTab } from '../components/loans/OverviewTab';
+import { FinancialsTab } from '../components/loans/FinancialsTab';
 import { useState } from 'react';
 
 export default function LoanDetail() {
@@ -94,6 +96,10 @@ export default function LoanDetail() {
 
                 {/* Tab Content */}
                 <div className="min-h-[400px]">
+                    {activeTab === 'overview' && (
+                        <OverviewTab loan={loan} />
+                    )}
+
                     {activeTab === 'covenants' && (
                         <div className="space-y-4">
                             {!covenants || covenants.length === 0 ? (
@@ -106,6 +112,10 @@ export default function LoanDetail() {
                                 ))
                             )}
                         </div>
+                    )}
+
+                    {activeTab === 'financials' && (
+                        <FinancialsTab loanId={loanId!} />
                     )}
 
                     {activeTab === 'documents' && (
@@ -126,12 +136,6 @@ export default function LoanDetail() {
                                     Download
                                 </Button>
                             </div>
-                        </div>
-                    )}
-
-                    {(activeTab === 'overview' || activeTab === 'financials') && (
-                        <div className="text-center py-20 text-gray-400">
-                            {activeTab} content coming soon...
                         </div>
                     )}
                 </div>
