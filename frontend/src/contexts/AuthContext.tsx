@@ -17,15 +17,29 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        // Check for stored token on mount
-        const token = localStorage.getItem('access_token');
-        const storedUser = localStorage.getItem('user');
+        // Validate stored token on mount
+        const validateToken = async () => {
+            const token = localStorage.getItem('access_token');
+            const storedUser = localStorage.getItem('user');
 
-        if (token && storedUser) {
-            setUser(JSON.parse(storedUser));
-        }
+            if (token && storedUser) {
+                try {
+                    // Verify token is still valid by calling /me endpoint
+                    const response = await api.get('/api/auth/me');
+                    setUser(response.data);
+                } catch (error) {
+                    // Token is invalid or expired, clear storage
+                    console.log('Token validation failed, clearing auth state');
+                    localStorage.removeItem('access_token');
+                    localStorage.removeItem('user');
+                    setUser(null);
+                }
+            }
 
-        setLoading(false);
+            setLoading(false);
+        };
+
+        validateToken();
     }, []);
 
     const login = async (email: string, password: string) => {
