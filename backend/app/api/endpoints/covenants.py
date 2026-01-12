@@ -16,6 +16,35 @@ import logging
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/covenants", tags=["Covenants"])
 
+@router.get("/", response_model=List[CovenantResponse])
+def get_all_covenants(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get all covenants for the current user"""
+    covenants = db.query(Covenant).join(LoanAgreement).filter(
+        LoanAgreement.user_id == current_user.id
+    ).all()
+    
+    # Get latest measurements for each covenant
+    results = []
+    for covenant in covenants:
+        cov_dict = CovenantResponse.from_orm(covenant).dict()
+        
+        # Get latest measurement
+        latest = db.query(CovenantMeasurement).filter(
+            CovenantMeasurement.covenant_id == covenant.id
+        ).order_by(CovenantMeasurement.measurement_date.desc()).first()
+        
+        if latest:
+            cov_dict['latest_status'] = latest.status
+            cov_dict['latest_value'] = float(latest.actual_value)
+        
+        results.append(CovenantResponse(**cov_dict))
+    
+    return results
+
+
 @router.get("/{covenant_id}", response_model=CovenantResponse)
 def get_covenant(
     covenant_id: str,
