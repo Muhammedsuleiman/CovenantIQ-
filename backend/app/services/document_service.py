@@ -45,11 +45,11 @@ class DocumentService:
 
     @staticmethod
     def extract_text_from_doc(file_path: str) -> Optional[str]:
-        """Extract text from a legacy DOC file using textract or antiword."""
+        """Extract text from a legacy DOC file using docx2txt."""
         try:
-            import textract
+            import docx2txt
 
-            text = textract.process(file_path).decode('utf-8')
+            text = docx2txt.process(file_path)
 
             logger.info(f"Successfully extracted {len(text)} characters from DOC: {file_path}")
             return text.strip()

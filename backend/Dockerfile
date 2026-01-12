@@ -8,18 +8,11 @@ RUN apt-get update && apt-get install -y \
     postgresql-client \
     tesseract-ocr \
     tesseract-ocr-eng \
-    antiword \
-    poppler-utils \
-    libmagic1 \
-    swig \
-    libpulse-dev \
     && rm -rf /var/lib/apt/lists/*
 # Dependencies explanation:
-# - tesseract-ocr, tesseract-ocr-eng: OCR for image processing (pytesseract)
-# - antiword: Extract text from legacy .doc files (textract)
-# - poppler-utils: PDF utilities for textract
-# - libmagic1: File type detection for textract
-# - swig, libpulse-dev: Build dependencies for textract
+# - gcc: Required for building Python packages with C extensions
+# - postgresql-client: Database client
+# - tesseract-ocr, tesseract-ocr-eng: OCR for image text extraction (pytesseract)
 
 # Copy requirements and install
 COPY requirements.txt .
