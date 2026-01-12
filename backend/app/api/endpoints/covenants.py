@@ -25,23 +25,64 @@ def get_all_covenants(
     covenants = db.query(Covenant).join(LoanAgreement).filter(
         LoanAgreement.user_id == current_user.id
     ).all()
-    
+
     # Get latest measurements for each covenant
     results = []
     for covenant in covenants:
         cov_dict = CovenantResponse.from_orm(covenant).dict()
-        
+
         # Get latest measurement
         latest = db.query(CovenantMeasurement).filter(
             CovenantMeasurement.covenant_id == covenant.id
         ).order_by(CovenantMeasurement.measurement_date.desc()).first()
-        
+
         if latest:
             cov_dict['latest_status'] = latest.status
             cov_dict['latest_value'] = float(latest.actual_value)
-        
+
         results.append(CovenantResponse(**cov_dict))
-    
+
+    return results
+
+
+@router.get("/loan/{loan_id}", response_model=List[CovenantResponse])
+def get_covenants_by_loan(
+    loan_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    """Get all covenants for a specific loan"""
+    # Verify loan belongs to user
+    loan = db.query(LoanAgreement).filter(
+        LoanAgreement.id == UUID(loan_id),
+        LoanAgreement.user_id == current_user.id
+    ).first()
+
+    if not loan:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Loan not found"
+        )
+
+    covenants = db.query(Covenant).filter(
+        Covenant.loan_agreement_id == UUID(loan_id),
+        Covenant.is_active == True
+    ).all()
+
+    # Enrich with latest measurement
+    results = []
+    for covenant in covenants:
+        latest = db.query(CovenantMeasurement).filter(
+            CovenantMeasurement.covenant_id == covenant.id
+        ).order_by(CovenantMeasurement.measurement_date.desc()).first()
+
+        cov_dict = CovenantResponse.from_orm(covenant).dict()
+        if latest:
+            cov_dict['latest_status'] = latest.status
+            cov_dict['latest_value'] = float(latest.actual_value)
+
+        results.append(CovenantResponse(**cov_dict))
+
     return results
 
 
