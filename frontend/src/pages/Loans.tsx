@@ -13,13 +13,18 @@ import { formatCurrency } from '../lib/utils';
 export default function Loans() {
     const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
 
-    const { data: loans, isLoading } = useQuery<LoanAgreement[]>({
+    const { data: loans, isLoading, error } = useQuery<LoanAgreement[]>({
         queryKey: ['loans'],
         queryFn: async () => {
-            const res = await api.get('/api/loans');
+            const res = await api.get('/api/loans/');
             return res.data;
         },
     });
+
+    // Debug: log the response
+    console.log('Loans data:', loans);
+    console.log('Is loading:', isLoading);
+    console.log('Error:', error);
 
     return (
         <Layout

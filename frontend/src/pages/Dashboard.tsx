@@ -76,7 +76,7 @@ export default function Dashboard() {
     const { data: allCovenants } = useQuery<Covenant[]>({
         queryKey: ['esg-covenants'],
         queryFn: async () => {
-            const res = await api.get('/api/covenants');
+            const res = await api.get('/api/covenants/');
             return res.data;
         },
     });
