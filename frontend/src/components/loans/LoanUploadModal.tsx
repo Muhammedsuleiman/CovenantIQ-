@@ -27,7 +27,15 @@ export function LoanUploadModal({ isOpen, onClose, onSuccess }: LoanUploadModalP
 
     const { getRootProps, getInputProps, isDragActive } = useDropzone({
         onDrop,
-        accept: { 'application/pdf': ['.pdf'] },
+        accept: {
+            'application/pdf': ['.pdf'],
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'],
+            'application/msword': ['.doc'],
+            'text/plain': ['.txt'],
+            'image/jpeg': ['.jpg', '.jpeg'],
+            'image/png': ['.png'],
+            'image/tiff': ['.tiff', '.tif']
+        },
         maxFiles: 1,
         multiple: false
     });
@@ -74,10 +82,10 @@ export function LoanUploadModal({ isOpen, onClose, onSuccess }: LoanUploadModalP
                             <Upload className="w-6 h-6" />
                         </div>
                         <p className="text-sm font-medium text-black mb-1">
-                            {isDragActive ? 'Drop PDF here' : 'Click to upload or drag & drop'}
+                            {isDragActive ? 'Drop document here' : 'Click to upload or drag & drop'}
                         </p>
                         <p className="text-xs text-gray-500">
-                            PDF only, max 10MB
+                            PDF, Word, images, or text files (max 10MB)
                         </p>
                     </div>
                 ) : (

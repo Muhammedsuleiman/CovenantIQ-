@@ -21,6 +21,16 @@ class Settings(BaseSettings):
     # File Upload
     UPLOAD_DIR: str = "./uploads"
     MAX_UPLOAD_SIZE: int = 10 * 1024 * 1024  # 10MB
+    ALLOWED_FILE_EXTENSIONS: List[str] = ['.pdf', '.docx', '.doc', '.txt', '.jpg', '.jpeg', '.png', '.tiff', '.tif']
+    ALLOWED_MIME_TYPES: dict = {
+        'application/pdf': ['.pdf'],
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document': ['.docx'],
+        'application/msword': ['.doc'],
+        'text/plain': ['.txt'],
+        'image/jpeg': ['.jpg', '.jpeg'],
+        'image/png': ['.png'],
+        'image/tiff': ['.tiff', '.tif']
+    }
     
     # CORS
     CORS_ORIGINS: str = "http://localhost:5173,http://localhost:3000"

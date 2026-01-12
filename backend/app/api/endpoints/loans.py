@@ -7,7 +7,7 @@ from app.models.loan import LoanAgreement
 from app.models.covenant import Covenant
 from app.schemas.loan import LoanResponse, CovenantResponse
 from app.api.deps import get_current_user
-from app.services.pdf_service import pdf_service
+from app.services.document_service import document_service
 from app.services.openai_service import openai_service
 from app.config import settings
 from typing import List, Optional
@@ -20,24 +20,24 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/loans", tags=["Loans"])
 
 async def process_loan_extraction(loan_id: str, file_path: str, db: Session):
-    """Background task to extract covenants from PDF"""
+    """Background task to extract covenants from document"""
     try:
         # Get loan
         from uuid import UUID
         loan = db.query(LoanAgreement).filter(LoanAgreement.id == UUID(loan_id)).first()
         if not loan:
             return
-        
+
         loan.ai_extraction_status = "processing"
         db.commit()
-        
-        # Extract text from PDF
-        extracted_text = pdf_service.extract_text_from_pdf(file_path)
+
+        # Extract text from document (supports PDF, Word, images, text)
+        extracted_text = document_service.extract_text(file_path)
         
         if not extracted_text:
             loan.ai_extraction_status = "failed"
             db.commit()
-            logger.error(f"Failed to extract text from PDF for loan {loan_id}")
+            logger.error(f"Failed to extract text from document for loan {loan_id}")
             return
         
         # Extract covenants using OpenAI
@@ -95,20 +95,22 @@ async def upload_loan_agreement(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    """Upload PDF loan agreement and trigger AI extraction"""
+    """Upload loan agreement document (PDF, Word, images, text) and trigger AI extraction"""
     # Validate file type
-    if not file.filename.lower().endswith('.pdf'):
+    file_extension = os.path.splitext(file.filename)[1].lower()
+    if file_extension not in settings.ALLOWED_FILE_EXTENSIONS:
+        allowed = ', '.join(settings.ALLOWED_FILE_EXTENSIONS)
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Only PDF files are allowed"
+            detail=f"File type not supported. Allowed types: {allowed}"
         )
-    
+
     # Create upload directory
     os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
-    
-    # Save file
+
+    # Save file with original extension
     file_id = str(uuid_lib.uuid4())
-    file_path = os.path.join(settings.UPLOAD_DIR, f"{file_id}.pdf")
+    file_path = os.path.join(settings.UPLOAD_DIR, f"{file_id}{file_extension}")
     
     with open(file_path, "wb") as f:
         content = await file.read()
@@ -121,8 +123,8 @@ async def upload_loan_agreement(
             )
         
         f.write(content)
-    
-    logger.info(f"Saved PDF to {file_path}")
+
+    logger.info(f"Saved document to {file_path}")
     
     # Create loan record
     loan = LoanAgreement(
