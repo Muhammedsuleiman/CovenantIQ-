@@ -66,13 +66,23 @@ For EACH covenant found, provide:
    - null (for non-ESG covenants)
 
 ALSO extract these loan-level fields:
+- borrower_name: Name of the borrowing company/entity
 - lender: Name of the lending institution
+- loan_amount: Principal loan amount as a number (e.g., 15000000 for €15M)
+- currency: Currency code (e.g., "EUR", "USD", "GBP")
+- origination_date: Loan start date in ISO format (YYYY-MM-DD)
+- maturity_date: Loan end/maturity date in ISO format (YYYY-MM-DD)
 - interest_rate: Base interest rate (as decimal, e.g., 0.0525 for 5.25%)
 - purpose: Purpose of the loan
 
 Return ONLY valid JSON in this exact format:
 {{
+  "borrower_name": "string or null",
   "lender": "string or null",
+  "loan_amount": number or null,
+  "currency": "string or null",
+  "origination_date": "YYYY-MM-DD or null",
+  "maturity_date": "YYYY-MM-DD or null",
   "interest_rate": number or null,
   "purpose": "string or null",
   "covenants": [
@@ -122,7 +132,9 @@ Document text:
             # Parse JSON
             result = json.loads(json_str)
             logger.info(f"Successfully extracted {len(result.get('covenants', []))} covenants")
-            
+            logger.info(f"Loan info extracted - Borrower: {result.get('borrower_name')}, Amount: {result.get('loan_amount')}, Currency: {result.get('currency')}")
+            logger.info(f"Dates - Origination: {result.get('origination_date')}, Maturity: {result.get('maturity_date')}")
+
             return result
             
         except anthropic.APIError as e:
