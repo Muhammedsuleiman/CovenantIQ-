@@ -251,7 +251,11 @@ def get_loan_covenants(
         if latest:
             cov_dict['latest_status'] = latest.status
             cov_dict['latest_value'] = float(latest.actual_value)
-        
+        else:
+            # New covenants without measurements default to 'compliant'
+            cov_dict['latest_status'] = 'compliant'
+            cov_dict['latest_value'] = None
+
         result.append(CovenantResponse(**cov_dict))
     
     return result

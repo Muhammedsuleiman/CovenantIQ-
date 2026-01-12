@@ -39,6 +39,10 @@ def get_all_covenants(
         if latest:
             cov_dict['latest_status'] = latest.status
             cov_dict['latest_value'] = float(latest.actual_value)
+        else:
+            # New covenants without measurements default to 'compliant'
+            cov_dict['latest_status'] = 'compliant'
+            cov_dict['latest_value'] = None
 
         results.append(CovenantResponse(**cov_dict))
 
@@ -80,6 +84,10 @@ def get_covenants_by_loan(
         if latest:
             cov_dict['latest_status'] = latest.status
             cov_dict['latest_value'] = float(latest.actual_value)
+        else:
+            # New covenants without measurements default to 'compliant'
+            cov_dict['latest_status'] = 'compliant'
+            cov_dict['latest_value'] = None
 
         results.append(CovenantResponse(**cov_dict))
 
@@ -108,12 +116,16 @@ def get_covenant(
     latest = db.query(CovenantMeasurement).filter(
         CovenantMeasurement.covenant_id == UUID(covenant_id)
     ).order_by(CovenantMeasurement.measurement_date.desc()).first()
-    
+
     cov_dict = CovenantResponse.from_orm(covenant).dict()
     if latest:
         cov_dict['latest_status'] = latest.status
         cov_dict['latest_value'] = float(latest.actual_value)
-    
+    else:
+        # New covenants without measurements default to 'compliant'
+        cov_dict['latest_status'] = 'compliant'
+        cov_dict['latest_value'] = None
+
     return CovenantResponse(**cov_dict)
 
 @router.post("/{covenant_id}/measurements", response_model=MeasurementResponse, status_code=status.HTTP_201_CREATED)
