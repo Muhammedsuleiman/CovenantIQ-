@@ -1,0 +1,140 @@
+import anthropic
+from app.config import settings
+import json
+import logging
+import re
+
+logger = logging.getLogger(__name__)
+
+class ClaudeService:
+    """
+    Anthropic Claude API integration for extracting covenant data from loan agreements.
+    Uses Claude 3.5 Sonnet for comprehensive LMA document analysis.
+    """
+    
+    def __init__(self):
+        self.client = anthropic.Anthropic(api_key=settings.ANTHROPIC_API_KEY)
+    
+    async def extract_covenants_from_agreement(self, pdf_text: str, loan_title: str) -> dict:
+        """
+        Extract covenant data from loan agreement using Claude API.
+        
+        Args:
+            pdf_text: Extracted text from PDF loan agreement
+            loan_title: Title of the loan agreement
+            
+        Returns:
+            Structured dictionary with extracted data
+        """
+        
+        system_prompt = """You are a financial document analysis expert specializing in LMA (Loan Market Association) loan agreements.
+Your task is to extract covenant information from European syndicated loan agreements with precision.
+
+Focus on:
+- Financial covenants (DSCR, leverage ratios, interest coverage, etc.)
+- ESG/Sustainability-linked covenants (carbon emissions, renewable energy %, DEI metrics, water usage, waste reduction, etc.)
+- Operational covenants
+- Information covenants"""
+
+        user_prompt = f"""Analyze this loan agreement titled "{loan_title}" and extract ALL covenants.
+
+CRITICAL: Pay special attention to ESG/Sustainability-linked covenants including:
+- Carbon emissions reduction targets
+- Renewable energy capacity percentages
+- Diversity & Inclusion (DEI) metrics (e.g., board diversity, gender pay gap)
+- Water usage efficiency
+- Waste recycling rates
+- Biodiversity protection measures
+- Social impact KPIs
+
+For EACH covenant found, provide:
+1. covenant_name: Descriptive name (e.g., "Debt Service Coverage Ratio", "Carbon Emissions Reduction")
+2. covenant_type: One of ["financial", "operational", "information", "esg"]
+3. description: Detailed explanation of the covenant requirement
+4. threshold_value: Numeric threshold if applicable (null if none)
+5. threshold_operator: One of [">", "<", ">=", "<=", "="] or null
+6. measurement_frequency: One of ["monthly", "quarterly", "annually", "on-demand"] or null
+7. esg_category: For ESG covenants, categorize as one of:
+   - "carbon_emissions" (for CO2/GHG reduction targets)
+   - "renewable_energy" (for clean energy % or capacity)
+   - "dei_metrics" (for diversity, equity, inclusion)
+   - "water_usage" (for water efficiency targets)
+   - "waste_reduction" (for recycling/waste management)
+   - "biodiversity" (for nature protection)
+   - "social_impact" (for community/social KPIs)
+   - "other" (for other ESG metrics)
+   - null (for non-ESG covenants)
+
+ALSO extract these loan-level fields:
+- lender: Name of the lending institution
+- interest_rate: Base interest rate (as decimal, e.g., 0.0525 for 5.25%)
+- purpose: Purpose of the loan
+
+Return ONLY valid JSON in this exact format:
+{{
+  "lender": "string or null",
+  "interest_rate": number or null,
+  "purpose": "string or null",
+  "covenants": [
+    {{
+      "covenant_name": "string",
+      "covenant_type": "financial|operational|information|esg",
+      "description": "string",
+      "threshold_value": number or null,
+      "threshold_operator": "string or null",
+      "measurement_frequency": "string or null",
+      "esg_category": "string or null"
+    }}
+  ]
+}}
+
+Document text:
+{pdf_text[:50000]}"""  # Limit to 50k chars for API limits
+
+        try:
+            logger.info(f"Calling Claude API for covenant extraction from '{loan_title}'")
+            
+            message = self.client.messages.create(
+                model=settings.ANTHROPIC_MODEL,
+                max_tokens=4096,
+                temperature=0.1,
+                system=system_prompt,
+                messages=[
+                    {"role": "user", "content": user_prompt}
+                ]
+            )
+            
+            response_text = message.content[0].text
+            logger.info(f"Received response from Claude API (length: {len(response_text)} chars)")
+            
+            # Extract JSON from response (handle markdown code blocks)
+            json_match = re.search(r'```json\s*(.*?)\s*```', response_text, re.DOTALL)
+            if json_match:
+                json_str = json_match.group(1)
+            else:
+                # Try to find raw JSON
+                json_match = re.search(r'\{.*\}', response_text, re.DOTALL)
+                if json_match:
+                    json_str = json_match.group(0)
+                else:
+                    json_str = response_text
+            
+            # Parse JSON
+            result = json.loads(json_str)
+            logger.info(f"Successfully extracted {len(result.get('covenants', []))} covenants")
+            
+            return result
+            
+        except anthropic.APIError as e:
+            logger.error(f"Claude API error: {str(e)}")
+            raise Exception(f"AI extraction failed: {str(e)}")
+        except json.JSONDecodeError as e:
+            logger.error(f"Failed to parse Claude response as JSON: {str(e)}")
+            logger.error(f"Response was: {response_text[:500]}")
+            raise Exception("Failed to parse AI response")
+        except Exception as e:
+            logger.error(f"Unexpected error in Claude extraction: {str(e)}")
+            raise
+
+# Singleton instance
+claude_service = ClaudeService()

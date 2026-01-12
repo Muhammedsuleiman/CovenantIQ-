@@ -8,7 +8,7 @@ from app.models.covenant import Covenant
 from app.schemas.loan import LoanResponse, CovenantResponse
 from app.api.deps import get_current_user
 from app.services.document_service import document_service
-from app.services.openai_service import openai_service
+from app.services.claude_service import claude_service
 from app.config import settings
 from typing import List, Optional
 from datetime import date
@@ -41,7 +41,7 @@ async def process_loan_extraction(loan_id: str, file_path: str, db: Session):
             return
         
         # Extract covenants using OpenAI
-        extraction_result = await openai_service.extract_covenants_from_agreement(
+        extraction_result = await claude_service.extract_covenants_from_agreement(
             extracted_text, 
             loan.title
         )

@@ -14,9 +14,9 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     
-    # OpenAI API
-    OPENAI_API_KEY: str
-    OPENAI_MODEL: str = "gpt-4o"
+    # Anthropic API
+    ANTHROPIC_API_KEY: str
+    ANTHROPIC_MODEL: str = "claude-3-5-sonnet-20241022"
     
     # File Upload
     UPLOAD_DIR: str = "./uploads"
