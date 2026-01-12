@@ -30,7 +30,7 @@ class OpenAIService:
         system_prompt = """You are a financial document analysis expert specializing in LMA (Loan Market Association) loan agreements.
 Analyze loan agreements to extract ALL covenant information in structured JSON format."""
 
-        user_prompt = f"""Analyze the following loan agreement text and extract ALL covenant information.
+        user_prompt = f"""Analyze the following loan agreement text and extract ALL covenant information, with SPECIAL ATTENTION to ESG/sustainability-linked covenants.
 
 Loan Agreement Title: {loan_title}
 
@@ -40,25 +40,47 @@ Document Text:
 Extract and return ONLY a valid JSON object with this exact structure:
 {{
   "borrower_name": "Company name",
+  "lender": "Lender name",
   "loan_amount": 50000000.00,
   "currency": "EUR",
   "origination_date": "YYYY-MM-DD",
   "maturity_date": "YYYY-MM-DD",
+  "interest_rate": "Interest rate if mentioned",
+  "purpose": "Loan purpose if mentioned",
   "covenants": [
     {{
-      "covenant_type": "financial|information|negative|affirmative",
+      "covenant_type": "financial|information|negative|affirmative|esg",
       "covenant_name": "Descriptive name",
       "description": "Full description",
       "threshold_value": 4.0,
       "threshold_operator": "less_than|greater_than|less_or_equal|greater_or_equal|equal",
-      "frequency": "quarterly|semi-annual|annual"
+      "frequency": "quarterly|semi-annual|annual",
+      "esg_category": "carbon_emissions|renewable_energy|dei_metrics|water_usage|waste_reduction|biodiversity|social_impact|other|null"
     }}
-  ]
+  ]]
 }}
 
-RULES:
-1. Extract ALL covenants (financial, information, negative, affirmative)
-2. For financial covenants, explicitly extract numeric threshold_value and threshold_operator
+CRITICAL ESG COVENANT DETECTION:
+- Look for sustainability-linked loan (SLL) terms
+- Carbon emissions reduction targets (Scope 1, 2, 3)
+- Renewable energy percentage targets
+- Diversity, Equity & Inclusion (DEI) metrics
+- Water consumption limits
+- Waste reduction goals
+- Circular economy commitments
+- Social impact metrics (community investment, safety)
+- Green building certifications
+- Biodiversity protection targets
+
+For ESG covenants:
+- Set covenant_type to "esg"
+- Set appropriate esg_category
+- Extract numeric targets as threshold_value
+- Note if covenant has interest rate adjustment (green premium/discount)
+
+STANDARD COVENANT RULES:
+1. Extract ALL covenants (financial, information, negative, affirmative, ESG)
+2. For financial/ESG covenants, explicitly extract numeric threshold_value and threshold_operator
 3. Use ISO date format (YYYY-MM-DD)
 4. If a field is not found, use null
 """

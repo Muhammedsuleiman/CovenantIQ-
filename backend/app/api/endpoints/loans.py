@@ -72,6 +72,7 @@ async def process_loan_extraction(loan_id: str, file_path: str, db: Session):
                 threshold_value=cov_data.get('threshold_value'),
                 threshold_operator=cov_data.get('threshold_operator'),
                 frequency=cov_data.get('frequency'),
+                esg_category=cov_data.get('esg_category'),
                 is_active=True
             )
             db.add(covenant)

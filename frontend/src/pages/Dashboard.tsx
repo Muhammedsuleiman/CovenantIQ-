@@ -10,12 +10,14 @@ import { Button } from '../components/ui/Button';
 import { Plus, TrendingUp, TrendingDown, FileText } from 'lucide-react';
 import { formatCurrency } from '../lib/utils';
 import { LoanUploadModal } from '../components/loans/LoanUploadModal';
+import { ESGDashboard } from '../components/dashboard/ESGDashboard';
 import CountUp from 'react-countup';
 import RiskHeatmap from '../components/dashboard/RiskHeatmap';
 
 export default function Dashboard() {
     const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
     const [selectedPeriod, setSelectedPeriod] = useState('week');
+    const [activeTab, setActiveTab] = useState<'overview' | 'esg'>('overview');
 
     // Fetch portfolio summary
     const { data: summary } = useQuery<PortfolioSummary>({
@@ -126,163 +128,195 @@ export default function Dashboard() {
                 </div>
             </div>
 
-            {/* Chart */}
-            <Card className="mb-6 p-0 overflow-hidden">
-                <div className="p-6 pb-0">
-                    <div className="h-64 relative">
-                        {portfolioTrends ? (
-                            <>
-                                {/* Y-axis labels - dynamically calculate based on max value */}
-                                <div className="absolute left-0 top-0 bottom-8 flex flex-col justify-between text-xs text-gray-400">
-                                    {(() => {
-                                        const maxVal = Math.max(...portfolioTrends.current_period, ...portfolioTrends.previous_period);
-                                        const step = Math.ceil(maxVal / 4);
-                                        return [4, 3, 2, 1, 0].map(i => (
-                                            <span key={i}>{(step * i).toLocaleString()}</span>
-                                        ));
-                                    })()}
-                                </div>
-
-                                {/* Chart area */}
-                                <div className="ml-12 h-full relative">
-                                    <svg className="w-full h-full" viewBox="0 0 800 240" preserveAspectRatio="none">
-                                        {/* Grid lines */}
-                                        <line x1="0" y1="0" x2="800" y2="0" stroke="#E5E5E5" strokeWidth="1" />
-                                        <line x1="0" y1="60" x2="800" y2="60" stroke="#E5E5E5" strokeWidth="1" />
-                                        <line x1="0" y1="120" x2="800" y2="120" stroke="#E5E5E5" strokeWidth="1" />
-                                        <line x1="0" y1="180" x2="800" y2="180" stroke="#E5E5E5" strokeWidth="1" />
-
-                                        {/* Last period line (gray) */}
-                                        {(() => {
-                                            const maxVal = Math.max(...portfolioTrends.current_period, ...portfolioTrends.previous_period);
-                                            return (
-                                                <polyline
-                                                    points={portfolioTrends.previous_period.map((val, i) =>
-                                                        `${(i / (portfolioTrends.previous_period.length - 1)) * 800},${240 - (val / maxVal) * 240}`
-                                                    ).join(' ')}
-                                                    fill="none"
-                                                    stroke="#D4D4D4"
-                                                    strokeWidth="2"
-                                                />
-                                            );
-                                        })()}
-
-                                        {/* Current period line (black) */}
-                                        {(() => {
-                                            const maxVal = Math.max(...portfolioTrends.current_period, ...portfolioTrends.previous_period);
-                                            return (
-                                                <polyline
-                                                    points={portfolioTrends.current_period.map((val, i) =>
-                                                        `${(i / (portfolioTrends.current_period.length - 1)) * 800},${240 - (val / maxVal) * 240}`
-                                                    ).join(' ')}
-                                                    fill="none"
-                                                    stroke="#000000"
-                                                    strokeWidth="2.5"
-                                                />
-                                            );
-                                        })()}
-                                    </svg>
-                                </div>
-
-                                {/* X-axis labels */}
-                                <div className="flex justify-between text-xs text-gray-400 mt-2 ml-12">
-                                    {portfolioTrends.months.map((month, i) => (
-                                        <span key={i}>{month}</span>
-                                    ))}
-                                </div>
-                            </>
-                        ) : (
-                            <div className="h-full flex items-center justify-center text-gray-400 text-sm">
-                                Loading chart data...
-                            </div>
-                        )}
-                    </div>
-                </div>
-            </Card>
-
-            {/* Stats Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                <MetricCard
-                    title="Total Covenants"
-                    value={summary?.total_covenants || 0}
-                    subtitle="Across all agreements"
-                    icon={<FileText className="w-4 h-4" />}
-                />
-                <MetricCard
-                    title="Compliant"
-                    value={summary?.compliant_covenants || 0}
-                    subtitle={`${Math.round(portfolioHealth)}% of portfolio`}
-                    trend={covenantTrends ? {
-                        value: `${covenantTrends.compliant_change > 0 ? '+' : ''}${covenantTrends.compliant_change.toFixed(1)}%`,
-                        isPositive: covenantTrends.compliant_change >= 0
-                    } : undefined}
-                    icon={<TrendingUp className="w-4 h-4" />}
-                />
-                <MetricCard
-                    title="At Risk"
-                    value={(summary?.warning_covenants || 0) + (summary?.breach_covenants || 0)}
-                    subtitle="Require attention"
-                    trend={covenantTrends ? {
-                        value: `${covenantTrends.breach_change > 0 ? '+' : ''}${covenantTrends.breach_change.toFixed(1)}%`,
-                        isPositive: covenantTrends.breach_change <= 0
-                    } : undefined}
-                    icon={<TrendingDown className="w-4 h-4" />}
-                />
+            {/* Tab Navigation */}
+            <div className="flex border-b border-gray-200 mb-6">
+                <button
+                    onClick={() => setActiveTab('overview')}
+                    className={`px-6 py-3 text-sm font-medium transition-colors border-b-2 ${activeTab === 'overview'
+                        ? 'text-black border-black'
+                        : 'text-gray-500 border-transparent hover:text-black hover:bg-gray-50'
+                        }`}
+                >
+                    Portfolio Overview
+                </button>
+                <button
+                    onClick={() => setActiveTab('esg')}
+                    className={`px-6 py-3 text-sm font-medium transition-colors border-b-2 ${activeTab === 'esg'
+                        ? 'text-black border-black'
+                        : 'text-gray-500 border-transparent hover:text-black hover:bg-gray-50'
+                        }`}
+                >
+                    ESG / Green Lending
+                </button>
             </div>
 
-            {/* Bottom Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {/* Portfolio Breakdown */}
-                <Card className="lg:col-span-2">
-                    <div className="flex justify-between items-center mb-4">
-                        <h3 className="text-sm font-semibold text-black">Portfolio Risk Distribution</h3>
-                        <Link to="/loans" className="text-xs text-gray-500 hover:text-black transition-colors">
-                            View All
-                        </Link>
-                    </div>
-
-                    <RiskHeatmap
-                        loans={heatmap || []}
-                        isLoading={loadingHeatmap}
-                    />
-                </Card>
-
-                {/* Recent Alerts */}
-                <Card>
-                    <div className="flex justify-between items-center mb-4">
-                        <h3 className="text-sm font-semibold text-black">Recent Alerts</h3>
-                        <Link to="/alerts" className="text-xs text-gray-500 hover:text-black transition-colors">
-                            View All
-                        </Link>
-                    </div>
-                    <div className="space-y-3">
-                        {loadingAlerts ? (
-                            <div className="text-sm text-gray-400">Loading...</div>
-                        ) : alerts?.length === 0 ? (
-                            <div className="text-center text-gray-400 text-sm py-8">No alerts</div>
-                        ) : (
-                            alerts?.slice(0, 6).map((alert) => (
-                                <div
-                                    key={alert.id}
-                                    className="pb-3 border-b border-gray-100 last:border-0 last:pb-0"
-                                >
-                                    <div className="flex items-start gap-2">
-                                        <div className={`mt-1 w-1.5 h-1.5 rounded-full shrink-0 ${getSeverityColor(alert.severity).replace('text-', 'bg-')}`} />
-                                        <div className="flex-1 min-w-0">
-                                            <h4 className="text-xs font-medium text-black truncate mb-0.5">
-                                                {alert.title}
-                                            </h4>
-                                            <p className="text-xs text-gray-500 line-clamp-2">
-                                                {alert.message}
-                                            </p>
+            {/* Tab Content - Overview */}
+            {activeTab === 'overview' && (
+                <>
+                    {/* Chart */}
+                    <Card className="mb-6 p-0 overflow-hidden">
+                        <div className="p-6 pb-0">
+                            <div className="h-64 relative">
+                                {portfolioTrends ? (
+                                    <>
+                                        {/* Y-axis labels - dynamically calculate based on max value */}
+                                        <div className="absolute left-0 top-0 bottom-8 flex flex-col justify-between text-xs text-gray-400">
+                                            {(() => {
+                                                const maxVal = Math.max(...portfolioTrends.current_period, ...portfolioTrends.previous_period);
+                                                const step = Math.ceil(maxVal / 4);
+                                                return [4, 3, 2, 1, 0].map(i => (
+                                                    <span key={i}>{(step * i).toLocaleString()}</span>
+                                                ));
+                                            })()}
                                         </div>
+
+                                        {/* Chart area */}
+                                        <div className="ml-12 h-full relative">
+                                            <svg className="w-full h-full" viewBox="0 0 800 240" preserveAspectRatio="none">
+                                                {/* Grid lines */}
+                                                <line x1="0" y1="0" x2="800" y2="0" stroke="#E5E5E5" strokeWidth="1" />
+                                                <line x1="0" y1="60" x2="800" y2="60" stroke="#E5E5E5" strokeWidth="1" />
+                                                <line x1="0" y1="120" x2="800" y2="120" stroke="#E5E5E5" strokeWidth="1" />
+                                                <line x1="0" y1="180" x2="800" y2="180" stroke="#E5E5E5" strokeWidth="1" />
+
+                                                {/* Last period line (gray) */}
+                                                {(() => {
+                                                    const maxVal = Math.max(...portfolioTrends.current_period, ...portfolioTrends.previous_period);
+                                                    return (
+                                                        <polyline
+                                                            points={portfolioTrends.previous_period.map((val, i) =>
+                                                                `${(i / (portfolioTrends.previous_period.length - 1)) * 800},${240 - (val / maxVal) * 240}`
+                                                            ).join(' ')}
+                                                            fill="none"
+                                                            stroke="#D4D4D4"
+                                                            strokeWidth="2"
+                                                        />
+                                                    );
+                                                })()}
+
+                                                {/* Current period line (black) */}
+                                                {(() => {
+                                                    const maxVal = Math.max(...portfolioTrends.current_period, ...portfolioTrends.previous_period);
+                                                    return (
+                                                        <polyline
+                                                            points={portfolioTrends.current_period.map((val, i) =>
+                                                                `${(i / (portfolioTrends.current_period.length - 1)) * 800},${240 - (val / maxVal) * 240}`
+                                                            ).join(' ')}
+                                                            fill="none"
+                                                            stroke="#000000"
+                                                            strokeWidth="2.5"
+                                                        />
+                                                    );
+                                                })()}
+                                            </svg>
+                                        </div>
+
+                                        {/* X-axis labels */}
+                                        <div className="flex justify-between text-xs text-gray-400 mt-2 ml-12">
+                                            {portfolioTrends.months.map((month, i) => (
+                                                <span key={i}>{month}</span>
+                                            ))}
+                                        </div>
+                                    </>
+                                ) : (
+                                    <div className="h-full flex items-center justify-center text-gray-400 text-sm">
+                                        Loading chart data...
                                     </div>
-                                </div>
-                            ))
-                        )}
+                                )}
+                            </div>
+                        </div>
+                    </Card>
+
+                    {/* Stats Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <MetricCard
+                            title="Total Covenants"
+                            value={summary?.total_covenants || 0}
+                            subtitle="Across all agreements"
+                            icon={<FileText className="w-4 h-4" />}
+                        />
+                        <MetricCard
+                            title="Compliant"
+                            value={summary?.compliant_covenants || 0}
+                            subtitle={`${Math.round(portfolioHealth)}% of portfolio`}
+                            trend={covenantTrends ? {
+                                value: `${covenantTrends.compliant_change > 0 ? '+' : ''}${covenantTrends.compliant_change.toFixed(1)}%`,
+                                isPositive: covenantTrends.compliant_change >= 0
+                            } : undefined}
+                            icon={<TrendingUp className="w-4 h-4" />}
+                        />
+                        <MetricCard
+                            title="At Risk"
+                            value={(summary?.warning_covenants || 0) + (summary?.breach_covenants || 0)}
+                            subtitle="Require attention"
+                            trend={covenantTrends ? {
+                                value: `${covenantTrends.breach_change > 0 ? '+' : ''}${covenantTrends.breach_change.toFixed(1)}%`,
+                                isPositive: covenantTrends.breach_change <= 0
+                            } : undefined}
+                            icon={<TrendingDown className="w-4 h-4" />}
+                        />
                     </div>
-                </Card>
-            </div>
+
+                    {/* Bottom Grid */}
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        {/* Portfolio Breakdown */}
+                        <Card className="lg:col-span-2">
+                            <div className="flex justify-between items-center mb-4">
+                                <h3 className="text-sm font-semibold text-black">Portfolio Risk Distribution</h3>
+                                <Link to="/loans" className="text-xs text-gray-500 hover:text-black transition-colors">
+                                    View All
+                                </Link>
+                            </div>
+
+                            <RiskHeatmap
+                                loans={heatmap || []}
+                                isLoading={loadingHeatmap}
+                            />
+                        </Card>
+
+                        {/* Recent Alerts */}
+                        <Card>
+                            <div className="flex justify-between items-center mb-4">
+                                <h3 className="text-sm font-semibold text-black">Recent Alerts</h3>
+                                <Link to="/alerts" className="text-xs text-gray-500 hover:text-black transition-colors">
+                                    View All
+                                </Link>
+                            </div>
+                            <div className="space-y-3">
+                                {loadingAlerts ? (
+                                    <div className="text-sm text-gray-400">Loading...</div>
+                                ) : alerts?.length === 0 ? (
+                                    <div className="text-center text-gray-400 text-sm py-8">No alerts</div>
+                                ) : (
+                                    alerts?.slice(0, 6).map((alert) => (
+                                        <div
+                                            key={alert.id}
+                                            className="pb-3 border-b border-gray-100 last:border-0 last:pb-0"
+                                        >
+                                            <div className="flex items-start gap-2">
+                                                <div className={`mt-1 w-1.5 h-1.5 rounded-full shrink-0 ${getSeverityColor(alert.severity).replace('text-', 'bg-')}`} />
+                                                <div className="flex-1 min-w-0">
+                                                    <h4 className="text-xs font-medium text-black truncate mb-0.5">
+                                                        {alert.title}
+                                                    </h4>
+                                                    <p className="text-xs text-gray-500 line-clamp-2">
+                                                        {alert.message}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+                        </Card>
+                    </div>
+                </>
+            )}
+
+            {/* Tab Content - ESG */}
+            {activeTab === 'esg' && (
+                <ESGDashboard />
+            )}
 
             {/* Upload Modal */}
             <LoanUploadModal

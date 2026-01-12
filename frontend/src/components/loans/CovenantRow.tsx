@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { ChevronDown, TrendingUp, AlertTriangle } from 'lucide-react';
-// import { Card } from '../ui/Card';
+//import { Card } from '../ui/Card';
 import { Badge } from '../ui/Badge';
+import { ESGCategoryBadge } from '../ui/ESGBadge';
 import { CovenantTrendChart } from '../charts/CovenantTrendChart';
 import type { Covenant } from '../../types';
 
@@ -28,7 +29,10 @@ export function CovenantRow({ covenant }: CovenantRowProps) {
             {/* Header Row */}
             <div className="grid grid-cols-12 gap-6 items-center">
                 <div className="col-span-5">
-                    <h3 className="text-base font-semibold text-black">{covenant.covenant_name}</h3>
+                    <div className="flex items-center gap-2 mb-1">
+                        <h3 className="text-base font-semibold text-black">{covenant.covenant_name}</h3>
+                        {covenant.esg_category && <ESGCategoryBadge category={covenant.esg_category} />}
+                    </div>
                     <p className="text-xs text-gray-500 uppercase tracking-wider mt-1">{covenant.covenant_type}</p>
                 </div>
 

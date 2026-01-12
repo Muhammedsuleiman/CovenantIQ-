@@ -48,6 +48,7 @@ export interface Covenant {
     threshold_value: number | null;
     threshold_operator: string | null;
     frequency: string | null;
+    esg_category: string | null;
     next_test_date: string | null;
     is_active: boolean;
     latest_status?: string;
