@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     
     # Anthropic API
     ANTHROPIC_API_KEY: str
-    ANTHROPIC_MODEL: str = "claude-3-5-sonnet-20240620"
+    ANTHROPIC_MODEL: str = "claude-3-haiku-20240307"
     
     # File Upload
     UPLOAD_DIR: str = "./uploads"
