@@ -1,0 +1,45 @@
+# Python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info
+dist
+build
+venv
+env
+ENV
+
+# IDEs
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# Testing
+.pytest_cache
+.coverage
+htmlcov
+
+# Environment
+.env
+.env.local
+
+# Git
+.git
+.gitignore
+
+# Misc
+*.log
+*.md
+.DS_Store
+uploads/*
+scripts/
+migrations/versions/*.pyc
+
+# Keep requirements
+!requirements.txt
