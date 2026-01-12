@@ -28,4 +28,5 @@ RUN mkdir -p uploads
 EXPOSE 8000
 
 # Run application
+# Updated: 2026-01-12 - Using Anthropic Claude instead of OpenAI
 CMD uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}
