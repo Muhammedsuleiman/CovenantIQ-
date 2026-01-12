@@ -1,0 +1,339 @@
+═══════════════════════════════════════════════════════════════════════════════
+                          SENIOR CREDIT FACILITY AGREEMENT
+═══════════════════════════════════════════════════════════════════════════════
+
+LOAN AGREEMENT
+
+This Loan Agreement ("Agreement") is entered into as of January 15, 2025 ("Effective Date")
+
+BETWEEN:
+
+LENDER:          GlobalBank Capital, LLC
+                 123 Financial District
+                 New York, NY 10004
+
+BORROWER:        TechVentures Innovations Inc.
+                 456 Innovation Boulevard
+                 San Francisco, CA 94105
+
+═══════════════════════════════════════════════════════════════════════════════
+                                LOAN TERMS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. PRINCIPAL AMOUNT AND TERMS
+
+   Principal Amount:        $15,000,000.00 USD (Fifteen Million US Dollars)
+   Origination Date:        January 15, 2025
+   Maturity Date:          January 15, 2028
+   Interest Rate:          SOFR + 3.50% per annum
+   Payment Frequency:      Quarterly
+
+2. PURPOSE OF LOAN
+
+   The proceeds of this loan shall be used exclusively for:
+   - Working capital requirements
+   - Business expansion initiatives
+   - Technology infrastructure improvements
+   - General corporate purposes
+
+═══════════════════════════════════════════════════════════════════════════════
+                            FINANCIAL COVENANTS
+═══════════════════════════════════════════════════════════════════════════════
+
+3. FINANCIAL COVENANTS
+
+The Borrower shall maintain the following financial covenants at all times during
+the term of this Agreement:
+
+3.1 DEBT SERVICE COVERAGE RATIO (DSCR)
+
+    The Borrower shall maintain a Debt Service Coverage Ratio of not less than
+    1.25:1, calculated as:
+
+    DSCR = (Net Operating Income) / (Total Debt Service)
+
+    Measurement Frequency: Quarterly
+    Test Date: Last day of each fiscal quarter
+    Next Test Date: March 31, 2025
+
+    Threshold: ≥ 1.25
+
+    Definition: Net Operating Income shall mean earnings before interest, taxes,
+    depreciation, and amortization (EBITDA) minus capital expenditures.
+
+3.2 MINIMUM LIQUIDITY REQUIREMENT
+
+    The Borrower shall maintain unrestricted cash and cash equivalents of not
+    less than $2,000,000 at all times.
+
+    Minimum Liquidity: $2,000,000 USD
+    Measurement Frequency: Monthly
+    Test Date: Last business day of each month
+    Next Test Date: January 31, 2025
+
+    Threshold: ≥ $2,000,000
+
+3.3 TOTAL LEVERAGE RATIO
+
+    The Borrower shall not permit the Total Leverage Ratio to exceed 3.0:1 at
+    any time, calculated as:
+
+    Total Leverage Ratio = (Total Debt) / (EBITDA)
+
+    Measurement Frequency: Quarterly
+    Test Date: Last day of each fiscal quarter
+    Next Test Date: March 31, 2025
+
+    Threshold: ≤ 3.0
+
+    For purposes of this covenant, Total Debt includes all borrowed money,
+    capital leases, and guarantees.
+
+3.4 MINIMUM REVENUE REQUIREMENT
+
+    The Borrower shall maintain annual revenue of not less than $25,000,000 on
+    a rolling twelve-month basis.
+
+    Minimum Annual Revenue: $25,000,000 USD
+    Measurement Frequency: Quarterly
+    Test Date: Last day of each fiscal quarter
+    Next Test Date: March 31, 2025
+
+    Threshold: ≥ $25,000,000
+
+3.5 CURRENT RATIO
+
+    The Borrower shall maintain a Current Ratio of not less than 1.5:1,
+    calculated as:
+
+    Current Ratio = (Current Assets) / (Current Liabilities)
+
+    Measurement Frequency: Quarterly
+    Test Date: Last day of each fiscal quarter
+    Next Test Date: March 31, 2025
+
+    Threshold: ≥ 1.5
+
+3.6 INTEREST COVERAGE RATIO
+
+    The Borrower shall maintain an Interest Coverage Ratio of not less than
+    3.0:1, calculated as:
+
+    Interest Coverage Ratio = (EBITDA) / (Interest Expense)
+
+    Measurement Frequency: Quarterly
+    Test Date: Last day of each fiscal quarter
+    Next Test Date: March 31, 2025
+
+    Threshold: ≥ 3.0
+
+3.7 TANGIBLE NET WORTH
+
+    The Borrower shall maintain a minimum Tangible Net Worth of not less than
+    $8,000,000, calculated as:
+
+    Tangible Net Worth = (Total Assets - Intangible Assets - Total Liabilities)
+
+    Minimum Tangible Net Worth: $8,000,000 USD
+    Measurement Frequency: Quarterly
+    Test Date: Last day of each fiscal quarter
+    Next Test Date: March 31, 2025
+
+    Threshold: ≥ $8,000,000
+
+═══════════════════════════════════════════════════════════════════════════════
+                          OPERATIONAL COVENANTS
+═══════════════════════════════════════════════════════════════════════════════
+
+4. OPERATIONAL COVENANTS
+
+4.1 MAXIMUM CAPITAL EXPENDITURES
+
+    The Borrower shall not incur capital expenditures exceeding $3,500,000 in
+    any fiscal year without prior written consent from the Lender.
+
+    Maximum Annual CapEx: $3,500,000 USD
+    Measurement Frequency: Annually
+    Test Date: December 31 of each year
+    Next Test Date: December 31, 2025
+
+    Threshold: ≤ $3,500,000
+
+4.2 RESTRICTED PAYMENTS
+
+    The Borrower shall not make dividend payments, stock repurchases, or other
+    distributions to shareholders exceeding $1,000,000 in any fiscal year.
+
+    Maximum Annual Distributions: $1,000,000 USD
+    Measurement Frequency: Annually
+    Test Date: December 31 of each year
+    Next Test Date: December 31, 2025
+
+    Threshold: ≤ $1,000,000
+
+4.3 MAXIMUM CUSTOMER CONCENTRATION
+
+    No single customer shall represent more than 25% of the Borrower's total
+    annual revenue.
+
+    Maximum Customer Concentration: 25%
+    Measurement Frequency: Quarterly
+    Test Date: Last day of each fiscal quarter
+    Next Test Date: March 31, 2025
+
+    Threshold: ≤ 25%
+
+═══════════════════════════════════════════════════════════════════════════════
+                           REPORTING COVENANTS
+═══════════════════════════════════════════════════════════════════════════════
+
+5. REPORTING COVENANTS
+
+5.1 QUARTERLY FINANCIAL STATEMENTS
+
+    The Borrower shall deliver to the Lender, within 45 days after the end of
+    each fiscal quarter:
+
+    - Unaudited balance sheet
+    - Income statement
+    - Cash flow statement
+    - Covenant compliance certificate
+
+    Reporting Frequency: Quarterly
+    Delivery Deadline: 45 days after quarter end
+    Next Delivery Date: May 15, 2025
+
+5.2 ANNUAL FINANCIAL STATEMENTS
+
+    The Borrower shall deliver to the Lender, within 90 days after the end of
+    each fiscal year:
+
+    - Audited financial statements prepared by independent CPA
+    - Management discussion and analysis
+    - Annual budget for upcoming fiscal year
+
+    Reporting Frequency: Annually
+    Delivery Deadline: 90 days after year end
+    Next Delivery Date: March 31, 2026
+
+5.3 MONTHLY COMPLIANCE CERTIFICATE
+
+    The Borrower shall deliver to the Lender, within 15 days after the end of
+    each month, a compliance certificate certifying:
+
+    - Compliance with minimum liquidity requirement
+    - No events of default
+    - Material changes to business operations
+
+    Reporting Frequency: Monthly
+    Delivery Deadline: 15 days after month end
+    Next Delivery Date: February 15, 2025
+
+═══════════════════════════════════════════════════════════════════════════════
+                            NEGATIVE COVENANTS
+═══════════════════════════════════════════════════════════════════════════════
+
+6. NEGATIVE COVENANTS
+
+6.1 ADDITIONAL INDEBTEDNESS
+
+    The Borrower shall not incur additional indebtedness exceeding $2,000,000
+    without prior written consent from the Lender, except for:
+
+    - Trade payables in the ordinary course of business
+    - Equipment financing not exceeding $500,000 in aggregate
+
+    Maximum Additional Debt: $2,000,000 USD
+    Measurement Frequency: As incurred
+
+    Threshold: ≤ $2,000,000
+
+6.2 ASSET SALES
+
+    The Borrower shall not sell, transfer, or dispose of assets with a fair
+    market value exceeding $1,500,000 in any fiscal year without prior written
+    consent from the Lender.
+
+    Maximum Annual Asset Sales: $1,500,000 USD
+    Measurement Frequency: Annually
+
+    Threshold: ≤ $1,500,000
+
+═══════════════════════════════════════════════════════════════════════════════
+                            EVENTS OF DEFAULT
+═══════════════════════════════════════════════════════════════════════════════
+
+7. EVENTS OF DEFAULT
+
+The following shall constitute Events of Default under this Agreement:
+
+7.1 Failure to maintain any financial covenant specified in Section 3 for two
+    consecutive measurement periods
+
+7.2 Failure to make any payment of principal or interest when due, if such
+    failure continues for 5 business days
+
+7.3 Breach of any operational or negative covenant that remains uncured for
+    30 days after written notice
+
+7.4 Any representation or warranty proving to be materially false or misleading
+
+7.5 Bankruptcy, insolvency, or appointment of a receiver
+
+7.6 Material adverse change in the business, operations, or financial condition
+    of the Borrower
+
+═══════════════════════════════════════════════════════════════════════════════
+                                 REMEDIES
+═══════════════════════════════════════════════════════════════════════════════
+
+8. REMEDIES UPON DEFAULT
+
+Upon the occurrence of an Event of Default, the Lender may:
+
+8.1 Declare all outstanding principal and accrued interest immediately due and
+    payable
+
+8.2 Increase the interest rate by 2.00% per annum (default rate)
+
+8.3 Terminate any commitment to make further advances
+
+8.4 Exercise all rights and remedies available under applicable law
+
+═══════════════════════════════════════════════════════════════════════════════
+                            GENERAL PROVISIONS
+═══════════════════════════════════════════════════════════════════════════════
+
+9. GENERAL PROVISIONS
+
+9.1 GOVERNING LAW
+    This Agreement shall be governed by the laws of the State of New York.
+
+9.2 AMENDMENTS
+    No amendment or waiver of any provision of this Agreement shall be effective
+    unless in writing and signed by both parties.
+
+9.3 NOTICES
+    All notices shall be in writing and delivered to the addresses specified above.
+
+═══════════════════════════════════════════════════════════════════════════════
+
+IN WITNESS WHEREOF, the parties have executed this Agreement as of the date
+first written above.
+
+
+LENDER:                                    BORROWER:
+
+GlobalBank Capital, LLC                    TechVentures Innovations Inc.
+
+
+By: _________________________              By: _________________________
+    Sarah Mitchell                             James Rodriguez
+    Senior Vice President                      Chief Financial Officer
+
+Date: January 15, 2025                     Date: January 15, 2025
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                              END OF AGREEMENT
+═══════════════════════════════════════════════════════════════════════════════
