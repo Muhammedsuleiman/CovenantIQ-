@@ -22,34 +22,45 @@ router = APIRouter(prefix="/api/loans", tags=["Loans"])
 async def process_loan_extraction(loan_id: str, file_path: str, db: Session):
     """Background task to extract covenants from document"""
     try:
+        logger.info(f"=== Starting extraction for loan {loan_id} ===")
         # Get loan
         from uuid import UUID
         loan = db.query(LoanAgreement).filter(LoanAgreement.id == UUID(loan_id)).first()
         if not loan:
+            logger.error(f"Loan {loan_id} not found in database")
             return
 
+        logger.info(f"Loan found: {loan.title}")
         loan.ai_extraction_status = "processing"
         db.commit()
+        logger.info(f"Extraction status set to 'processing'")
 
         # Extract text from document (supports PDF, Word, images, text)
+        logger.info(f"Extracting text from file: {file_path}")
         extracted_text = document_service.extract_text(file_path)
+        logger.info(f"Text extraction completed. Length: {len(extracted_text) if extracted_text else 0} characters")
         
         if not extracted_text:
             loan.ai_extraction_status = "failed"
             db.commit()
             logger.error(f"Failed to extract text from document for loan {loan_id}")
             return
-        
-        # Extract covenants using OpenAI
+
+        # Extract covenants using Claude API
+        logger.info(f"Starting Claude API extraction for loan {loan_id}")
+        logger.info(f"Text length being sent to Claude: {len(extracted_text)} characters")
         extraction_result = await claude_service.extract_covenants_from_agreement(
-            extracted_text, 
+            extracted_text,
             loan.title
         )
+        logger.info(f"Claude API extraction completed for loan {loan_id}")
+        logger.info(f"Extraction result keys: {list(extraction_result.keys())}")
         
         # Store full extraction result
         loan.ai_extraction_result = extraction_result
         
         # Update loan basic info if extracted
+        logger.info(f"Updating loan basic info: borrower={extraction_result.get('borrower_name')}, amount={extraction_result.get('loan_amount')}")
         if extraction_result.get('borrower_name'):
             loan.borrower_name = extraction_result['borrower_name']
         if extraction_result.get('loan_amount'):
@@ -60,9 +71,10 @@ async def process_loan_extraction(loan_id: str, file_path: str, db: Session):
             loan.origination_date = date.fromisoformat(extraction_result['origination_date'])
         if extraction_result.get('maturity_date'):
             loan.maturity_date = date.fromisoformat(extraction_result['maturity_date'])
-        
+
         # Create covenant records
         covenants_data = extraction_result.get('covenants', [])
+        logger.info(f"Creating {len(covenants_data)} covenant records for loan {loan_id}")
         for cov_data in covenants_data:
             covenant = Covenant(
                 loan_agreement_id=loan.id,
@@ -79,14 +91,20 @@ async def process_loan_extraction(loan_id: str, file_path: str, db: Session):
         
         loan.ai_extraction_status = "completed"
         db.commit()
-        
-        logger.info(f"Successfully extracted {len(covenants_data)} covenants from loan {loan_id}")
-        
+
+        logger.info(f"=== Extraction completed successfully for loan {loan_id} ===")
+        logger.info(f"Total covenants extracted: {len(covenants_data)}")
+        logger.info(f"Loan status: {loan.status}, Extraction status: {loan.ai_extraction_status}")
+
     except Exception as e:
-        logger.error(f"Error in background extraction for loan {loan_id}: {e}")
+        logger.error(f"=== Error in background extraction for loan {loan_id} ===")
+        logger.error(f"Error type: {type(e).__name__}")
+        logger.error(f"Error message: {str(e)}")
+        logger.exception(e)  # This will log the full stack trace
         if loan:
             loan.ai_extraction_status = "failed"
             db.commit()
+            logger.info(f"Set extraction status to 'failed' for loan {loan_id}")
 
 @router.post("/upload", response_model=LoanResponse, status_code=status.HTTP_201_CREATED)
 async def upload_loan_agreement(

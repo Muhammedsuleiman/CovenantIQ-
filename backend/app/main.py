@@ -5,11 +5,19 @@ from app.config import settings
 from app.database import engine, Base
 from app.api.endpoints import auth, loans, covenants, alerts, analytics, user_settings, search, financials
 
-# Configure logging
+# Configure logging - Always INFO level for Railway visibility
 logging.basicConfig(
-    level=logging.INFO if settings.DEBUG else logging.WARNING,
-    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.StreamHandler()
+    ]
 )
+
+# Set specific loggers to INFO for detailed tracking
+logging.getLogger('app.services.claude_service').setLevel(logging.INFO)
+logging.getLogger('app.services.document_service').setLevel(logging.INFO)
+logging.getLogger('app.api.endpoints.loans').setLevel(logging.INFO)
 
 logger = logging.getLogger(__name__)
 
