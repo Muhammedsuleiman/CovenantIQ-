@@ -44,7 +44,17 @@ def get_portfolio_summary(
         Covenant.is_active == True
     ).scalar() or 0
     
-    # Get covenant status counts via latest measurements
+    # Get all active covenants for the user
+    all_covenants = db.query(Covenant.id).join(
+        LoanAgreement
+    ).filter(
+        LoanAgreement.user_id == current_user.id,
+        Covenant.is_active == True
+    ).all()
+
+    covenant_ids = [c.id for c in all_covenants]
+
+    # Get latest measurement status for covenants that have measurements
     covenant_statuses = db.query(
         CovenantMeasurement.status,
         func.count(func.distinct(CovenantMeasurement.covenant_id)).label('count')
@@ -58,13 +68,31 @@ def get_portfolio_summary(
     ).group_by(
         CovenantMeasurement.status
     ).all()
-    
+
     status_dict = {status: count for status, count in covenant_statuses}
-    
-    compliant_covenants = status_dict.get('compliant', 0)
+
+    # Count covenants with measurements
+    covenants_with_measurements = db.query(
+        func.count(func.distinct(CovenantMeasurement.covenant_id))
+    ).join(
+        Covenant
+    ).join(
+        LoanAgreement
+    ).filter(
+        LoanAgreement.user_id == current_user.id,
+        Covenant.is_active == True
+    ).scalar() or 0
+
+    # Covenants without measurements are considered "pending" (treat as compliant for now)
+    covenants_without_measurements = total_covenants - covenants_with_measurements
+
+    compliant_covenants = status_dict.get('compliant', 0) + covenants_without_measurements
     warning_covenants = status_dict.get('warning', 0)
     breach_covenants = status_dict.get('breach', 0)
-    
+
+    logger.info(f"Portfolio Summary - Total: {total_covenants}, With measurements: {covenants_with_measurements}, Without: {covenants_without_measurements}")
+    logger.info(f"Status counts - Compliant: {compliant_covenants}, Warning: {warning_covenants}, Breach: {breach_covenants}")
+
     # Unread alerts
     unread_alerts = db.query(func.count(Alert.id)).join(
         LoanAgreement
@@ -278,7 +306,15 @@ def get_covenant_trends(
     db: Session = Depends(get_db)
 ):
     """Get covenant status trends compared to previous period"""
-    # Get current covenant statuses
+    # Get total current covenants
+    total_current = db.query(func.count(Covenant.id)).join(
+        LoanAgreement
+    ).filter(
+        LoanAgreement.user_id == current_user.id,
+        Covenant.is_active == True
+    ).scalar() or 0
+
+    # Get current covenant statuses from measurements
     current_statuses = db.query(
         CovenantMeasurement.status,
         func.count(func.distinct(CovenantMeasurement.covenant_id)).label('count')
@@ -294,12 +330,36 @@ def get_covenant_trends(
     ).all()
 
     current_dict = {status: count for status, count in current_statuses}
-    current_compliant = current_dict.get('compliant', 0)
+
+    # Count covenants with measurements
+    current_with_measurements = db.query(
+        func.count(func.distinct(CovenantMeasurement.covenant_id))
+    ).join(
+        Covenant
+    ).join(
+        LoanAgreement
+    ).filter(
+        LoanAgreement.user_id == current_user.id,
+        Covenant.is_active == True
+    ).scalar() or 0
+
+    # Covenants without measurements count as compliant
+    current_without_measurements = total_current - current_with_measurements
+
+    current_compliant = current_dict.get('compliant', 0) + current_without_measurements
     current_warning = current_dict.get('warning', 0)
     current_breach = current_dict.get('breach', 0)
 
     # Get previous period statuses (30 days ago)
     thirty_days_ago = datetime.now() - timedelta(days=30)
+
+    total_previous = db.query(func.count(Covenant.id)).join(
+        LoanAgreement
+    ).filter(
+        LoanAgreement.user_id == current_user.id,
+        Covenant.is_active == True,
+        Covenant.created_at < thirty_days_ago
+    ).scalar() or 0
 
     previous_statuses = db.query(
         CovenantMeasurement.status,
@@ -317,7 +377,22 @@ def get_covenant_trends(
     ).all()
 
     previous_dict = {status: count for status, count in previous_statuses}
-    previous_compliant = previous_dict.get('compliant', 0)
+
+    previous_with_measurements = db.query(
+        func.count(func.distinct(CovenantMeasurement.covenant_id))
+    ).join(
+        Covenant
+    ).join(
+        LoanAgreement
+    ).filter(
+        LoanAgreement.user_id == current_user.id,
+        Covenant.is_active == True,
+        CovenantMeasurement.created_at < thirty_days_ago
+    ).scalar() or 0
+
+    previous_without_measurements = total_previous - previous_with_measurements
+
+    previous_compliant = previous_dict.get('compliant', 0) + previous_without_measurements
     previous_warning = previous_dict.get('warning', 0)
     previous_breach = previous_dict.get('breach', 0)
 
