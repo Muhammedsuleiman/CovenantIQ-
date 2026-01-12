@@ -119,6 +119,20 @@ def create_demo_data():
                     VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
                 """, (str(uuid.uuid4()), cov_id, meas_date, current_val, threshold, status, distance, "Demo measurement"))
                 
+                # Create alert if breach or warning
+                if status in ['breach', 'warning']:
+                    severity = 'critical' if status == 'breach' else 'high'
+                    alert_title = f"{'Covenant Breach' if status == 'breach' else 'Covenant Warning'}: {name}"
+                    alert_message = f"Current value ({current_val}) {'breaches' if status == 'breach' else 'approaches'} threshold ({threshold})"
+                    
+                    cur.execute("""
+                        INSERT INTO alerts
+                        (id, covenant_id, loan_agreement_id, alert_type, severity, title, message, is_read, is_resolved, created_at)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, NOW())
+                    """, (str(uuid.uuid4()), cov_id, loan["id"], status, severity, alert_title, alert_message, False, False))
+                    
+                    print(f"      → {severity.upper()} alert created!")
+                
                 print(f"    • {name} ({cov_type})")
         
         conn.commit()
