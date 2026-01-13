@@ -1,19 +1,38 @@
-import { useQuery } from '@tanstack/react-query';
-import { AlertTriangle, CheckCircle } from 'lucide-react';
+import { useQuery, useMutation } from '@tanstack/react-query';
+import { AlertTriangle, CheckCircle, Check, X } from 'lucide-react';
 import api from '../lib/api';
 import type { Alert } from '../types';
 import Layout from '../components/layout/Layout';
 import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
+import { Button } from '../components/ui/Button';
 import { formatRelativeTime } from '../lib/utils';
 // import { getSeverityColor } from '../lib/dashboard-utils';
 
 export default function Alerts() {
-    const { data: alerts, isLoading } = useQuery<Alert[]>({
+    const { data: alerts, isLoading, refetch } = useQuery<Alert[]>({
         queryKey: ['alerts'],
         queryFn: async () => {
-            const res = await api.get('/api/analytics/critical-alerts'); // Using same endpoint for now, ideally /api/alerts
+            const res = await api.get('/api/alerts/');
             return res.data;
+        },
+    });
+
+    const resolveAlertMutation = useMutation({
+        mutationFn: async (alertId: string) => {
+            await api.put(`/api/alerts/${alertId}/resolve`);
+        },
+        onSuccess: () => {
+            refetch();
+        },
+    });
+
+    const markAsReadMutation = useMutation({
+        mutationFn: async (alertId: string) => {
+            await api.put(`/api/alerts/${alertId}/read`);
+        },
+        onSuccess: () => {
+            refetch();
         },
     });
 
@@ -43,17 +62,45 @@ export default function Alerts() {
                                     {alert.message}
                                 </p>
 
-                                <div className="flex items-center gap-2">
-                                    <Badge variant={
-                                        alert.severity === 'high' ? 'danger' :
-                                            alert.severity === 'medium' ? 'warning' : 'info'
-                                    }>
-                                        {alert.severity.toUpperCase()}
-                                    </Badge>
-                                    <span className="text-xs text-gray-400">•</span>
-                                    <span className="text-xs text-gray-500">
-                                        Possible Breach Date: {alert.predicted_breach_date ? new Date(alert.predicted_breach_date).toLocaleDateString() : 'N/A'}
-                                    </span>
+                                <div className="flex items-center justify-between gap-2">
+                                    <div className="flex items-center gap-2">
+                                        <Badge variant={
+                                            alert.severity === 'critical' ? 'danger' :
+                                                alert.severity === 'high' ? 'danger' :
+                                                    alert.severity === 'medium' ? 'warning' : 'info'
+                                        }>
+                                            {alert.severity.toUpperCase()}
+                                        </Badge>
+                                        <span className="text-xs text-gray-400">•</span>
+                                        <span className="text-xs text-gray-500">
+                                            {alert.alert_type === 'prediction' && alert.predicted_breach_date
+                                                ? `Predicted breach: ${new Date(alert.predicted_breach_date).toLocaleDateString()}`
+                                                : alert.alert_type === 'breach'
+                                                    ? 'Active breach'
+                                                    : 'Alert'
+                                            }
+                                        </span>
+                                    </div>
+                                    <div className="flex gap-2">
+                                        {!alert.is_read && (
+                                            <Button
+                                                variant="secondary"
+                                                size="sm"
+                                                onClick={() => markAsReadMutation.mutate(alert.id)}
+                                            >
+                                                <Check className="w-4 h-4" />
+                                                Mark Read
+                                            </Button>
+                                        )}
+                                        <Button
+                                            variant="secondary"
+                                            size="sm"
+                                            onClick={() => resolveAlertMutation.mutate(alert.id)}
+                                        >
+                                            <X className="w-4 h-4" />
+                                            Resolve
+                                        </Button>
+                                    </div>
                                 </div>
                             </div>
                         </Card>
