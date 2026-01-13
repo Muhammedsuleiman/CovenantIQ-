@@ -76,6 +76,20 @@ ALSO extract these loan-level fields:
 - interest_rate: Base interest rate (as decimal, e.g., 0.0525 for 5.25%)
 - purpose: Purpose of the loan
 
+IF the document contains borrower financial statements or historical financial data, extract them as well:
+- reporting_period: The date/period the financial data represents (YYYY-MM-DD format, use end of quarter/year)
+- revenue: Total revenue/turnover
+- ebitda: EBITDA (Earnings Before Interest, Taxes, Depreciation, and Amortization)
+- total_debt: Total debt or borrowings
+- total_assets: Total assets
+- total_equity: Total equity or shareholders' equity
+- cash_and_equivalents: Cash and cash equivalents
+- interest_expense: Interest expense for the period
+- capex: Capital expenditures
+- free_cash_flow: Free cash flow
+
+Extract ALL historical periods mentioned (e.g., FY2023, Q4 2023, FY2022, etc.)
+
 Return ONLY valid JSON in this exact format:
 {{
   "borrower_name": "string or null",
@@ -96,6 +110,20 @@ Return ONLY valid JSON in this exact format:
       "measurement_frequency": "string or null",
       "esg_category": "string or null",
       "current_value": number or null
+    }}
+  ],
+  "financials": [
+    {{
+      "reporting_period": "YYYY-MM-DD",
+      "revenue": number or null,
+      "ebitda": number or null,
+      "total_debt": number or null,
+      "total_assets": number or null,
+      "total_equity": number or null,
+      "cash_and_equivalents": number or null,
+      "interest_expense": number or null,
+      "capex": number or null,
+      "free_cash_flow": number or null
     }}
   ]
 }}

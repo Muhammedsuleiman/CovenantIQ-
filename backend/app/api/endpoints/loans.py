@@ -144,7 +144,52 @@ async def process_loan_extraction(loan_id: str, file_path: str, db: Session):
                     )
                     db.add(alert)
                     logger.info(f"  Created {severity} alert for {covenant.covenant_name}")
-        
+
+        # Create financial records if extracted
+        financials_data = extraction_result.get('financials', [])
+        if financials_data:
+            logger.info(f"Creating {len(financials_data)} financial records for loan {loan_id}")
+            from app.models.borrower_financials import BorrowerFinancial
+
+            for fin_data in financials_data:
+                # Parse reporting period
+                reporting_period_str = fin_data.get('reporting_period')
+                if not reporting_period_str:
+                    logger.warning(f"Skipping financial record without reporting_period")
+                    continue
+
+                try:
+                    reporting_period = date.fromisoformat(reporting_period_str)
+                except (ValueError, TypeError) as e:
+                    logger.warning(f"Invalid reporting_period format: {reporting_period_str}, skipping")
+                    continue
+
+                # Build custom_metrics for additional fields
+                custom_metrics = {}
+                if fin_data.get('total_equity') is not None:
+                    custom_metrics['total_equity'] = float(fin_data['total_equity'])
+                if fin_data.get('cash_and_equivalents') is not None:
+                    custom_metrics['cash_and_equivalents'] = float(fin_data['cash_and_equivalents'])
+                if fin_data.get('capex') is not None:
+                    custom_metrics['capex'] = float(fin_data['capex'])
+
+                # Create financial record
+                financial = BorrowerFinancial(
+                    loan_agreement_id=loan.id,
+                    reporting_period=reporting_period,
+                    revenue=fin_data.get('revenue'),
+                    ebitda=fin_data.get('ebitda'),
+                    total_debt=fin_data.get('total_debt'),
+                    total_assets=fin_data.get('total_assets'),
+                    interest_expense=fin_data.get('interest_expense'),
+                    free_cash_flow=fin_data.get('free_cash_flow'),
+                    custom_metrics=custom_metrics if custom_metrics else None
+                )
+                db.add(financial)
+                logger.info(f"  Created financial record for period {reporting_period}: revenue={fin_data.get('revenue')}, ebitda={fin_data.get('ebitda')}")
+        else:
+            logger.info(f"No financial data extracted from document")
+
         loan.ai_extraction_status = "completed"
         db.commit()
 

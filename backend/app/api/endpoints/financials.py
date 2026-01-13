@@ -59,6 +59,17 @@ def create_loan_financial(
             detail="Loan not found"
         )
     
+    # Prepare custom_metrics - merge any provided custom_metrics with additional fields
+    custom_metrics = financial_data.custom_metrics or {}
+
+    # Store additional fields in custom_metrics if provided
+    additional_fields = ['total_equity', 'cash_and_equivalents', 'capex']
+    for field in additional_fields:
+        if hasattr(financial_data, field):
+            value = getattr(financial_data, field)
+            if value is not None:
+                custom_metrics[field] = float(value)
+
     # Create financial record
     financial = BorrowerFinancial(
         loan_agreement_id=UUID(loan_id),
@@ -69,7 +80,7 @@ def create_loan_financial(
         total_assets=financial_data.total_assets,
         interest_expense=financial_data.interest_expense,
         free_cash_flow=financial_data.free_cash_flow,
-        custom_metrics=financial_data.custom_metrics
+        custom_metrics=custom_metrics
     )
     
     db.add(financial)

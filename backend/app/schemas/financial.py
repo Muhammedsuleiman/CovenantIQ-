@@ -27,4 +27,8 @@ class FinancialCreate(BaseModel):
     total_assets: Optional[Decimal] = None
     interest_expense: Optional[Decimal] = None
     free_cash_flow: Optional[Decimal] = None
+    # Additional fields (stored in custom_metrics)
+    total_equity: Optional[Decimal] = None
+    cash_and_equivalents: Optional[Decimal] = None
+    capex: Optional[Decimal] = None
     custom_metrics: Optional[dict] = None
