@@ -33,7 +33,7 @@ def get_portfolio_summary(
     # Active loans
     active_loans = db.query(func.count(LoanAgreement.id)).filter(
         LoanAgreement.user_id == current_user.id,
-        LoanAgreement.status == 'active'
+        LoanAgreement.status.in_(['active', 'compliant', 'warning', 'breach'])
     ).scalar() or 0
     
     # Total covenants
@@ -131,7 +131,7 @@ def get_risk_heatmap(
     # Get loans with their worst covenant status
     loans = db.query(LoanAgreement).filter(
         LoanAgreement.user_id == current_user.id,
-        LoanAgreement.status == 'active'
+        LoanAgreement.status.in_(['active', 'compliant', 'warning', 'breach'])
     ).all()
     
     heatmap_items = []
@@ -228,7 +228,7 @@ def get_portfolio_value(
         func.coalesce(func.sum(LoanAgreement.loan_amount), 0)
     ).filter(
         LoanAgreement.user_id == current_user.id,
-        LoanAgreement.status == 'active'
+        LoanAgreement.status.in_(['active', 'compliant', 'warning', 'breach'])
     ).scalar() or 0.0
 
     # Calculate date 30 days ago for comparison
@@ -239,7 +239,7 @@ def get_portfolio_value(
         func.coalesce(func.sum(LoanAgreement.loan_amount), 0)
     ).filter(
         LoanAgreement.user_id == current_user.id,
-        LoanAgreement.status == 'active',
+        LoanAgreement.status.in_(['active', 'compliant', 'warning', 'breach']),
         LoanAgreement.created_at < thirty_days_ago
     ).scalar() or 0.0
 
@@ -276,9 +276,9 @@ def get_portfolio_trends(
             func.coalesce(func.sum(LoanAgreement.loan_amount), 0)
         ).filter(
             LoanAgreement.user_id == current_user.id,
-            LoanAgreement.status == 'active',
-            LoanAgreement.created_at <= month_date
-        ).scalar() or 0.0
+        LoanAgreement.status.in_(['active', 'compliant', 'warning', 'breach']),
+        LoanAgreement.created_at <= month_date
+    ).scalar() or 0.0
 
         current_period.append(float(current_month_value) / 1000)  # Convert to thousands
 
@@ -288,9 +288,9 @@ def get_portfolio_trends(
             func.coalesce(func.sum(LoanAgreement.loan_amount), 0)
         ).filter(
             LoanAgreement.user_id == current_user.id,
-            LoanAgreement.status == 'active',
-            LoanAgreement.created_at <= prev_year_month
-        ).scalar() or 0.0
+        LoanAgreement.status.in_(['active', 'compliant', 'warning', 'breach']),
+        LoanAgreement.created_at <= prev_year_month
+    ).scalar() or 0.0
 
         previous_period.append(float(previous_month_value) / 1000)  # Convert to thousands
 
