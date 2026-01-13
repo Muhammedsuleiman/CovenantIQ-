@@ -152,8 +152,8 @@ export function CovenantRow({ covenant }: CovenantRowProps) {
                 }}
                 covenantId={covenant.id}
                 covenantName={covenant.covenant_name}
-                thresholdValue={covenant.threshold_value}
-                thresholdOperator={covenant.threshold_operator}
+                thresholdValue={covenant.threshold_value ?? undefined}
+                thresholdOperator={covenant.threshold_operator ?? undefined}
             />
         </div>
     );

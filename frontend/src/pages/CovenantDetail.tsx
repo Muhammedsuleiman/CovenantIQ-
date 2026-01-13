@@ -1,8 +1,8 @@
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { useQuery, useMutation } from '@tanstack/react-query';
+import { useParams, Link } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
 import { ChevronLeft, Plus, TrendingUp, TrendingDown, AlertTriangle, Download } from 'lucide-react';
 import api from '../lib/api';
-import type { Covenant, CovenantMeasurement, Alert } from '../types';
+import type { Covenant, CovenantMeasurement } from '../types';
 import Layout from '../components/layout/Layout';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
@@ -14,7 +14,6 @@ import { exportToCSV, formatDateForExport, formatNumberForExport, type ExportCol
 
 export default function CovenantDetail() {
     const { covenantId } = useParams();
-    const navigate = useNavigate();
     const [isMeasurementModalOpen, setIsMeasurementModalOpen] = useState(false);
 
     const { data: covenant, isLoading } = useQuery<Covenant>({
@@ -63,15 +62,6 @@ export default function CovenantDetail() {
         return symbols[operator] || operator;
     };
 
-    const getStatusColor = (status: string) => {
-        switch (status) {
-            case 'compliant': return 'text-status-success';
-            case 'warning': return 'text-status-warning';
-            case 'breach': return 'text-status-danger';
-            default: return 'text-gray-600';
-        }
-    };
-
     const handleExportMeasurements = () => {
         if (!measurements || measurements.length === 0) return;
 
@@ -109,7 +99,7 @@ export default function CovenantDetail() {
 
     return (
         <Layout
-            title={covenant.covenant_name}
+            title={covenant.covenant_name ?? 'Covenant Details'}
             actions={
                 <div className="flex gap-3">
                     <Button
@@ -308,7 +298,6 @@ export default function CovenantDetail() {
                                                         measurement.status === 'warning' ? 'warning' :
                                                         measurement.status === 'breach' ? 'danger' : 'neutral'
                                                     }
-                                                    size="sm"
                                                 >
                                                     {measurement.status.toUpperCase()}
                                                 </Badge>
@@ -333,9 +322,9 @@ export default function CovenantDetail() {
                     refetchMeasurements();
                 }}
                 covenantId={covenant.id}
-                covenantName={covenant.covenant_name}
-                thresholdValue={covenant.threshold_value}
-                thresholdOperator={covenant.threshold_operator}
+                covenantName={covenant.covenant_name ?? undefined}
+                thresholdValue={covenant.threshold_value ?? undefined}
+                thresholdOperator={covenant.threshold_operator ?? undefined}
             />
         </Layout>
     );
