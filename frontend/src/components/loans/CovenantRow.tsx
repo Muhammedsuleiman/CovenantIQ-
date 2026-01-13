@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { ChevronDown, TrendingUp, AlertTriangle } from 'lucide-react';
-//import { Card } from '../ui/Card';
+import { ChevronDown, TrendingUp, AlertTriangle, Plus } from 'lucide-react';
 import { Badge } from '../ui/Badge';
+import { Button } from '../ui/Button';
 import { ESGCategoryBadge } from '../ui/ESGBadge';
 import { CovenantTrendChart } from '../charts/CovenantTrendChart';
+import { AddMeasurementModal } from '../covenants/AddMeasurementModal';
 import type { Covenant } from '../../types';
+import { useQueryClient } from '@tanstack/react-query';
 
 interface CovenantRowProps {
     covenant: Covenant;
@@ -12,6 +14,8 @@ interface CovenantRowProps {
 
 export function CovenantRow({ covenant }: CovenantRowProps) {
     const [expanded, setExpanded] = useState(false);
+    const [isMeasurementModalOpen, setIsMeasurementModalOpen] = useState(false);
+    const queryClient = useQueryClient();
 
     // Mock trend data for visualization (replace with real data if available in future)
     const mockData = [
@@ -71,31 +75,71 @@ export function CovenantRow({ covenant }: CovenantRowProps) {
 
             {/* Expanded Content */}
             {expanded && (
-                <div className="mt-6 pt-6 border-t border-gray-100 grid grid-cols-3 gap-8 cursor-default" onClick={e => e.stopPropagation()}>
-                    <div className="col-span-2 h-[300px]">
-                        <h4 className="text-sm font-semibold text-black mb-4">Historical Performance</h4>
-                        <CovenantTrendChart data={mockData} thresholdValue={covenant.threshold_value} />
+                <div className="mt-6 pt-6 border-t border-gray-100 cursor-default" onClick={e => e.stopPropagation()}>
+                    {/* Add Measurement Button */}
+                    <div className="mb-6 flex justify-between items-center">
+                        <h4 className="text-sm font-semibold text-black">Covenant Details</h4>
+                        <Button
+                            variant="primary"
+                            size="sm"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                setIsMeasurementModalOpen(true);
+                            }}
+                        >
+                            <Plus className="w-4 h-4 mr-2" />
+                            Add Measurement
+                        </Button>
                     </div>
-                    <div className="space-y-6">
-                        <div>
-                            <h4 className="text-sm font-semibold text-black mb-2">Description</h4>
-                            <p className="text-sm text-gray-600 leading-relaxed">
-                                {covenant.description || "No description provided."}
-                            </p>
-                        </div>
 
-                        {/* Prediction Warning (Mock) */}
-                        <div className="bg-status-warning-bg border border-status-warning-border rounded-md p-3 flex gap-3">
-                            <AlertTriangle className="w-5 h-5 text-status-warning shrink-0" />
+                    <div className="grid grid-cols-3 gap-8">
+                        <div className="col-span-2 h-[300px]">
+                            <h4 className="text-sm font-semibold text-black mb-4">Historical Performance</h4>
+                            <CovenantTrendChart data={mockData} thresholdValue={covenant.threshold_value} />
+                        </div>
+                        <div className="space-y-6">
                             <div>
-                                <h5 className="text-sm font-semibold text-black mb-1">Breach Predicted</h5>
-                                <p className="text-xs text-gray-700">AI forecasts potential breach in Q3 2024 based on current EBIT trends.</p>
-                                <p className="text-xs text-gray-600 mt-1 font-medium">Confidence: 85%</p>
+                                <h4 className="text-sm font-semibold text-black mb-2">Description</h4>
+                                <p className="text-sm text-gray-600 leading-relaxed">
+                                    {covenant.description || "No description provided."}
+                                </p>
                             </div>
+
+                            <div>
+                                <h4 className="text-sm font-semibold text-black mb-2">Testing Frequency</h4>
+                                <p className="text-sm text-gray-600">{covenant.frequency || 'Quarterly'}</p>
+                            </div>
+
+                            {/* Prediction Warning (Mock) */}
+                            {covenant.latest_status === 'warning' && (
+                                <div className="bg-status-warning-bg border border-status-warning-border rounded-md p-3 flex gap-3">
+                                    <AlertTriangle className="w-5 h-5 text-status-warning shrink-0" />
+                                    <div>
+                                        <h5 className="text-sm font-semibold text-black mb-1">Approaching Threshold</h5>
+                                        <p className="text-xs text-gray-700">This covenant is within 10% of its threshold. Monitor closely.</p>
+                                    </div>
+                                </div>
+                            )}
                         </div>
                     </div>
                 </div>
             )}
+
+            {/* Add Measurement Modal */}
+            <AddMeasurementModal
+                isOpen={isMeasurementModalOpen}
+                onClose={() => setIsMeasurementModalOpen(false)}
+                onSuccess={() => {
+                    // Refresh covenant data
+                    queryClient.invalidateQueries({ queryKey: ['loan-covenants'] });
+                    queryClient.invalidateQueries({ queryKey: ['alerts'] });
+                    queryClient.invalidateQueries({ queryKey: ['portfolio-summary'] });
+                }}
+                covenantId={covenant.id}
+                covenantName={covenant.covenant_name}
+                thresholdValue={covenant.threshold_value}
+                thresholdOperator={covenant.threshold_operator}
+            />
         </div>
     );
 }
