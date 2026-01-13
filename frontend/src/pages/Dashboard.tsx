@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import api from '../lib/api';
 import type { PortfolioSummary, Alert, RiskHeatmapItem, PortfolioValueResponse, PortfolioTrendsResponse, CovenantTrendsResponse, Covenant } from '../types';
@@ -7,16 +7,18 @@ import { getSeverityColor } from '../lib/dashboard-utils';
 import Layout from '../components/layout/Layout';
 import { MetricCard, Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import { Plus, TrendingUp, TrendingDown, FileText, Leaf } from 'lucide-react';
+import { Plus, TrendingUp, TrendingDown, FileText, Leaf, CheckCircle } from 'lucide-react';
 import { formatCurrency } from '../lib/utils';
 import { LoanUploadModal } from '../components/loans/LoanUploadModal';
 import { ESGCategoryBadge } from '../components/ui/ESGBadge';
 import CountUp from 'react-countup';
 import RiskHeatmap from '../components/dashboard/RiskHeatmap';
+import { toast } from 'react-hot-toast';
 
 export default function Dashboard() {
     const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
     const [selectedPeriod, setSelectedPeriod] = useState('week');
+    const queryClient = useQueryClient();
 
     // Fetch portfolio summary
     const { data: summary } = useQuery<PortfolioSummary>({
@@ -88,6 +90,55 @@ export default function Dashboard() {
     const totalESG = esgCovenants.length;
     const compliantESG = esgCovenants.filter(c => c.latest_status === 'compliant').length;
     const esgComplianceRate = totalESG > 0 ? (compliantESG / totalESG) * 100 : 0;
+
+    // Check if user has no data
+    const hasNoData = (summary?.total_covenants || 0) === 0;
+
+    if (hasNoData) {
+        return (
+            <Layout
+                title="Dashboard"
+                actions={
+                    <Button
+                        variant="primary"
+                        size="sm"
+                        onClick={() => setIsUploadModalOpen(true)}
+                    >
+                        <Plus className="w-4 h-4" />
+                        Add Loan
+                    </Button>
+                }
+            >
+                <div className="flex flex-col items-center justify-center py-20">
+                    <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mb-4">
+                        <Plus className="w-8 h-8 text-gray-400" />
+                    </div>
+                    <h3 className="text-lg font-semibold text-black mb-2">
+                        Welcome to CovenantIQ
+                    </h3>
+                    <p className="text-sm text-gray-500 mb-6 text-center max-w-md">
+                        Get started by uploading your first loan agreement.
+                        Our AI will automatically extract covenants and financials.
+                    </p>
+                    <Button onClick={() => setIsUploadModalOpen(true)}>
+                        <Plus className="w-4 h-4 mr-2" />
+                        Upload Your First Loan
+                    </Button>
+                </div>
+                <LoanUploadModal
+                    isOpen={isUploadModalOpen}
+                    onClose={() => setIsUploadModalOpen(false)}
+                    onSuccess={() => {
+                        queryClient.invalidateQueries({ queryKey: ['portfolio-summary'] });
+                        queryClient.invalidateQueries({ queryKey: ['loans'] });
+                        queryClient.invalidateQueries({ queryKey: ['critical-alerts'] });
+                        queryClient.invalidateQueries({ queryKey: ['esg-covenants'] });
+                        toast.success('Loan uploaded! AI extraction in progress...');
+                    }}
+                />
+            </Layout>
+        );
+    }
 
     return (
         <Layout
@@ -290,7 +341,13 @@ export default function Dashboard() {
                         {loadingAlerts ? (
                             <div className="text-sm text-gray-400">Loading...</div>
                         ) : alerts?.length === 0 ? (
-                            <div className="text-center text-gray-400 text-sm py-8">No alerts</div>
+                            <div className="text-center py-8">
+                                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                    <CheckCircle className="w-6 h-6 text-green-600" />
+                                </div>
+                                <p className="text-sm font-medium text-black mb-1">All Clear!</p>
+                                <p className="text-xs text-gray-500">No active alerts</p>
+                            </div>
                         ) : (
                             alerts?.slice(0, 6).map((alert) => (
                                 <div
@@ -355,7 +412,15 @@ export default function Dashboard() {
                 isOpen={isUploadModalOpen}
                 onClose={() => setIsUploadModalOpen(false)}
                 onSuccess={() => {
-                    window.location.reload();
+                    queryClient.invalidateQueries({ queryKey: ['portfolio-summary'] });
+                    queryClient.invalidateQueries({ queryKey: ['loans'] });
+                    queryClient.invalidateQueries({ queryKey: ['critical-alerts'] });
+                    queryClient.invalidateQueries({ queryKey: ['esg-covenants'] });
+                    queryClient.invalidateQueries({ queryKey: ['risk-heatmap'] });
+                    queryClient.invalidateQueries({ queryKey: ['portfolio-value'] });
+                    queryClient.invalidateQueries({ queryKey: ['portfolio-trends'] });
+                    queryClient.invalidateQueries({ queryKey: ['covenant-trends'] });
+                    toast.success('Loan uploaded! AI extraction in progress...');
                 }}
             />
         </Layout>

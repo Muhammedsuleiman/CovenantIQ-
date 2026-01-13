@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { X } from 'lucide-react';
 import api from '../../lib/api';
 import { Button } from '../ui/Button';
+import { toast } from 'react-hot-toast';
 
 interface AddMeasurementModalProps {
     isOpen: boolean;
@@ -53,12 +54,13 @@ export function AddMeasurementModal({
                 notes: ''
             });
             setErrors({});
+            toast.success('Measurement added successfully');
             onSuccess();
             onClose();
         },
         onError: (error: any) => {
             console.error('Error adding measurement:', error);
-            alert(error.response?.data?.detail || 'Failed to add measurement. Please try again.');
+            toast.error(error.response?.data?.detail || 'Failed to add measurement. Please try again.');
         }
     });
 

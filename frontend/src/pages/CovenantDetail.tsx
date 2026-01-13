@@ -142,7 +142,7 @@ export default function CovenantDetail() {
                 <Card>
                     <span className="text-xs uppercase tracking-widest text-gray-500 font-medium">Threshold</span>
                     <div className="text-lg font-bold text-black mt-1 font-tabular">
-                        {getOperatorSymbol(covenant.threshold_operator)} {covenant.threshold_value}
+                        {getOperatorSymbol(covenant.threshold_operator ?? undefined)} {covenant.threshold_value}
                     </div>
                 </Card>
 

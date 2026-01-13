@@ -1,0 +1,216 @@
+═══════════════════════════════════════════════════════════════════════════════
+                 SUSTAINABILITY-LINKED LOAN AGREEMENT
+                        Q4 2024 COMPLIANCE REPORT
+═══════════════════════════════════════════════════════════════════════════════
+
+LOAN AGREEMENT WITH QUARTERLY COMPLIANCE DATA
+
+This Loan Agreement ("Agreement") is entered into as of March 1, 2024
+
+BETWEEN:
+
+LENDER:          Green Finance Partners, LLC
+                 555 Sustainability Drive
+                 London, UK EC2M 4WS
+
+BORROWER:        EcoTech Solutions Ltd.
+                 789 Innovation Way
+                 Manchester, UK M1 2AB
+
+═══════════════════════════════════════════════════════════════════════════════
+                              LOAN TERMS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. PRINCIPAL AMOUNT AND TERMS
+
+   Principal Amount:        £10,000,000 GBP (Ten Million British Pounds)
+   Origination Date:        March 1, 2024
+   Maturity Date:          March 1, 2027
+   Interest Rate:          Base Rate + 2.75% per annum
+   Payment Frequency:      Quarterly
+   Purpose:                Green technology investment and ESG improvements
+
+═══════════════════════════════════════════════════════════════════════════════
+                      ESG & SUSTAINABILITY COVENANTS
+═══════════════════════════════════════════════════════════════════════════════
+
+2. ESG COVENANTS
+
+2.1 CARBON EMISSIONS REDUCTION TARGET
+
+    The Borrower shall reduce total carbon emissions by at least 30% from 
+    baseline by end of 2026.
+    
+    Baseline Emissions (2023): 5,000 tonnes CO2e
+    Target by Dec 2026: ≤ 3,500 tonnes CO2e (30% reduction)
+    
+    Threshold: ≤ 70% of baseline
+    Measurement Frequency: Annually
+    
+    **Q4 2024 ACTUAL: 4,200 tonnes CO2e (84% of baseline)** ⚠️
+    STATUS: WARNING - On track but requires acceleration
+
+2.2 RENEWABLE ENERGY PERCENTAGE
+
+    The Borrower shall maintain renewable energy usage of at least 50% of 
+    total energy consumption.
+    
+    Target: ≥ 50% renewable energy
+    Measurement Frequency: Quarterly
+    
+    **Q4 2024 ACTUAL: 42% renewable energy** 🚨
+    STATUS: BREACH - Below required threshold
+
+2.3 BOARD DIVERSITY REQUIREMENT
+
+    The Borrower shall maintain at least 35% diverse board representation
+    (gender, ethnicity, background).
+    
+    Target: ≥ 35% diverse representation
+    Measurement Frequency: Annually
+    
+    **Q4 2024 ACTUAL: 40% diverse board members** ✅
+    STATUS: COMPLIANT - Exceeds requirement
+
+2.4 WASTE RECYCLING RATE
+
+    The Borrower shall achieve and maintain a waste recycling rate of at 
+    least 60%.
+    
+    Target: ≥ 60% waste recycled
+    Measurement Frequency: Quarterly
+    
+    **Q4 2024 ACTUAL: 58% recycling rate** ⚠️
+    STATUS: WARNING - Approaching threshold
+
+═══════════════════════════════════════════════════════════════════════════════
+                         FINANCIAL COVENANTS
+═══════════════════════════════════════════════════════════════════════════════
+
+3. FINANCIAL COVENANTS
+
+3.1 DEBT SERVICE COVERAGE RATIO (DSCR)
+
+    The Borrower shall maintain a DSCR of at least 1.35:1, calculated as:
+    DSCR = (Net Operating Income) / (Total Debt Service)
+    
+    Threshold: ≥ 1.35
+    Measurement Frequency: Quarterly
+    
+    **Q4 2024 ACTUAL: 1.15** 🚨
+    STATUS: BREACH - Below minimum requirement
+
+3.2 TOTAL LEVERAGE RATIO
+
+    The Borrower shall not permit Total Leverage Ratio to exceed 3.5:1
+    Total Leverage = (Total Debt) / (EBITDA)
+    
+    Threshold: ≤ 3.5
+    Measurement Frequency: Quarterly
+    
+    **Q4 2024 ACTUAL: 3.8** 🚨
+    STATUS: BREACH - Exceeds maximum allowed
+
+3.3 CURRENT RATIO
+
+    The Borrower shall maintain a Current Ratio of at least 1.4:1
+    Current Ratio = (Current Assets) / (Current Liabilities)
+    
+    Threshold: ≥ 1.4
+    Measurement Frequency: Quarterly
+    
+    **Q4 2024 ACTUAL: 1.6** ✅
+    STATUS: COMPLIANT
+
+3.4 MINIMUM LIQUIDITY
+
+    The Borrower shall maintain minimum cash reserves of £1,500,000
+    
+    Threshold: ≥ £1,500,000
+    Measurement Frequency: Monthly
+    
+    **Dec 2024 ACTUAL: £1,200,000** 🚨
+    STATUS: BREACH - Below minimum requirement
+
+═══════════════════════════════════════════════════════════════════════════════
+                    Q4 2024 COMPLIANCE SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+COVENANT PERFORMANCE OVERVIEW:
+
+ESG Covenants:
+✅ Board Diversity: 40% (Target: ≥35%) - COMPLIANT
+⚠️  Carbon Emissions: 84% of baseline (Target: ≤70%) - WARNING  
+🚨 Renewable Energy: 42% (Target: ≥50%) - BREACH
+⚠️  Waste Recycling: 58% (Target: ≥60%) - WARNING
+
+Financial Covenants:
+✅ Current Ratio: 1.6 (Target: ≥1.4) - COMPLIANT
+🚨 DSCR: 1.15 (Target: ≥1.35) - BREACH
+🚨 Leverage Ratio: 3.8 (Target: ≤3.5) - BREACH
+🚨 Minimum Liquidity: £1.2M (Target: ≥£1.5M) - BREACH
+
+OVERALL STATUS: 2 COMPLIANT | 2 WARNINGS | 4 BREACHES
+
+REMEDIATION PLAN:
+1. Immediate focus on renewable energy procurement
+2. DSCR improvement through revenue optimization
+3. Debt reduction strategy for leverage ratio
+4. Cash flow management for liquidity covenant
+
+═══════════════════════════════════════════════════════════════════════════════
+                         FINANCIAL HIGHLIGHTS
+═══════════════════════════════════════════════════════════════════════════════
+
+Q4 2024 Financial Performance:
+
+Revenue (12-month rolling): £22,500,000
+EBITDA: £3,800,000
+Total Debt: £14,400,000
+Current Assets: £8,900,000
+Current Liabilities: £5,600,000
+Cash & Equivalents: £1,200,000
+
+Year-over-Year Growth: +12%
+Employee Count: 285
+Customer Satisfaction: 4.2/5.0
+
+═══════════════════════════════════════════════════════════════════════════════
+                              ESG METRICS
+═══════════════════════════════════════════════════════════════════════════════
+
+Environmental Metrics:
+- Total Carbon Emissions: 4,200 tonnes CO2e
+- Renewable Energy Usage: 42%
+- Water Consumption per Revenue: 2.1 m³/£1000 (improving)
+- Waste Generation: 450 tonnes (58% recycled)
+
+Social Metrics:
+- Board Diversity: 40% (4 of 10 directors)
+- Employee Diversity: 52%
+- Gender Pay Gap: 8% (target: <10%)
+- Training Hours per Employee: 35 hours/year
+
+Governance:
+- Independent Board Members: 60%
+- ESG Committee Meetings: Quarterly
+- Sustainability Report: Published annually
+- UN SDGs Alignment: 8 of 17 goals
+
+═══════════════════════════════════════════════════════════════════════════════
+
+IN WITNESS WHEREOF, the parties have executed this Agreement.
+
+LENDER:                                BORROWER:
+
+Green Finance Partners, LLC            EcoTech Solutions Ltd.
+
+By: _________________________          By: _________________________
+    Emma Thompson                          David Chen
+    Managing Director                      Chief Financial Officer
+
+Date: March 1, 2024                   Date: March 1, 2024
+
+═══════════════════════════════════════════════════════════════════════════════
+                           END OF AGREEMENT
+═══════════════════════════════════════════════════════════════════════════════

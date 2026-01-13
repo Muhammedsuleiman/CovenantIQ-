@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Plus, Filter, ChevronRight, Search, X, Download } from 'lucide-react';
 import api from '../lib/api';
@@ -10,10 +10,12 @@ import { Badge } from '../components/ui/Badge';
 import { LoanUploadModal } from '../components/loans/LoanUploadModal';
 import { formatCurrency } from '../lib/utils';
 import { exportToCSV, formatDateForExport, formatCurrencyForExport, type ExportColumn } from '../lib/export';
+import { toast } from 'react-hot-toast';
 
 export default function Loans() {
     const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
     const [showFilters, setShowFilters] = useState(false);
+    const queryClient = useQueryClient();
     const [searchQuery, setSearchQuery] = useState('');
     const [statusFilter, setStatusFilter] = useState<string[]>([]);
     const [minAmount, setMinAmount] = useState('');
@@ -295,8 +297,8 @@ export default function Loans() {
                 isOpen={isUploadModalOpen}
                 onClose={() => setIsUploadModalOpen(false)}
                 onSuccess={() => {
-                    // Refresh the loans list
-                    window.location.reload();
+                    queryClient.invalidateQueries({ queryKey: ['loans'] });
+                    toast.success('Loan uploaded! AI extraction in progress...');
                 }}
             />
         </Layout>

@@ -14,6 +14,7 @@ export interface LoanAgreement {
     user_id: string;
     title: string;
     borrower_name: string | null;
+    lender: string | null;
     loan_amount: number | null;
     currency: string;
     origination_date: string | null;

@@ -1,6 +1,6 @@
 import { useParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ChevronLeft, Pencil, FileText, Download } from 'lucide-react';
+import { ChevronLeft, FileText, Download } from 'lucide-react';
 import api from '../lib/api';
 import type { LoanAgreement, Covenant } from '../types';
 import Layout from '../components/layout/Layout';
@@ -42,11 +42,6 @@ export default function LoanDetail() {
     return (
         <Layout
             title={loan.borrower_name || loan.title}
-            actions={
-                <Button variant="secondary" size="sm">
-                    <Pencil className="w-4 h-4 mr-2" /> Edit Loan
-                </Button>
-            }
         >
             <div className="mb-8">
                 <Link to="/loans" className="inline-flex items-center text-sm text-gray-500 hover:text-black mb-4">
@@ -103,8 +98,20 @@ export default function LoanDetail() {
                     {activeTab === 'covenants' && (
                         <div className="space-y-4">
                             {!covenants || covenants.length === 0 ? (
-                                <div className="text-center py-12 text-gray-500 bg-gray-50 rounded-lg border border-dashed border-gray-300">
-                                    No covenants found for this loan.
+                                <div className="text-center py-12 bg-gray-50 rounded-lg border border-dashed border-gray-300">
+                                    <p className="text-gray-600 mb-2">No covenants found</p>
+                                    <p className="text-xs text-gray-500 mb-2">
+                                        {loan.ai_extraction_status === 'processing'
+                                            ? 'AI extraction is in progress...'
+                                            : loan.ai_extraction_status === 'failed'
+                                            ? 'AI extraction failed. Try re-uploading the document.'
+                                            : 'This loan agreement may not contain any covenants.'}
+                                    </p>
+                                    {loan.ai_extraction_status === 'completed' && (
+                                        <p className="text-xs text-gray-400">
+                                            Covenants should appear here if found in the document.
+                                        </p>
+                                    )}
                                 </div>
                             ) : (
                                 covenants.map(covenant => (
@@ -121,9 +128,9 @@ export default function LoanDetail() {
                     {activeTab === 'documents' && (
                         <div className="bg-white border border-gray-200 rounded-lg p-6">
                             <h3 className="text-lg font-bold text-black mb-4">Loan Documents</h3>
-                            <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:border-black transition-colors cursor-pointer group">
+                            <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-gray-500 group-hover:text-black transition-colors">
+                                    <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center text-gray-500">
                                         <FileText className="w-5 h-5" />
                                     </div>
                                     <div>
@@ -131,10 +138,13 @@ export default function LoanDetail() {
                                         <p className="text-xs text-gray-500">Uploaded on {new Date(loan.created_at).toLocaleDateString()}</p>
                                     </div>
                                 </div>
-                                <Button variant="ghost" size="sm">
-                                    <Download className="w-4 h-4 mr-2" />
-                                    Download
-                                </Button>
+                                <div className="text-right">
+                                    <p className="text-xs text-gray-500 mb-1">Document viewing coming soon</p>
+                                    <Button variant="ghost" size="sm" disabled>
+                                        <Download className="w-4 h-4 mr-2" />
+                                        Download
+                                    </Button>
+                                </div>
                             </div>
                         </div>
                     )}
