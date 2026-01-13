@@ -1,6 +1,6 @@
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery, useMutation } from '@tanstack/react-query';
-import { ChevronLeft, Plus, TrendingUp, TrendingDown, AlertTriangle } from 'lucide-react';
+import { ChevronLeft, Plus, TrendingUp, TrendingDown, AlertTriangle, Download } from 'lucide-react';
 import api from '../lib/api';
 import type { Covenant, CovenantMeasurement, Alert } from '../types';
 import Layout from '../components/layout/Layout';
@@ -10,6 +10,7 @@ import { Card } from '../components/ui/Card';
 import { ESGCategoryBadge } from '../components/ui/ESGBadge';
 import { AddMeasurementModal } from '../components/covenants/AddMeasurementModal';
 import { useState } from 'react';
+import { exportToCSV, formatDateForExport, formatNumberForExport, type ExportColumn } from '../lib/export';
 
 export default function CovenantDetail() {
     const { covenantId } = useParams();
@@ -71,18 +72,64 @@ export default function CovenantDetail() {
         }
     };
 
+    const handleExportMeasurements = () => {
+        if (!measurements || measurements.length === 0) return;
+
+        const columns: ExportColumn[] = [
+            {
+                key: 'measurement_date',
+                label: 'Date',
+                format: (value) => formatDateForExport(value)
+            },
+            {
+                key: 'actual_value',
+                label: 'Actual Value',
+                format: (value) => formatNumberForExport(value)
+            },
+            {
+                key: 'threshold_value',
+                label: 'Threshold',
+                format: (value) => formatNumberForExport(value)
+            },
+            {
+                key: 'distance_to_breach',
+                label: 'Distance to Breach',
+                format: (value) => formatNumberForExport(value)
+            },
+            { key: 'status', label: 'Status' },
+            { key: 'notes', label: 'Notes' }
+        ];
+
+        const timestamp = new Date().toISOString().split('T')[0];
+        const covenantName = covenant?.covenant_name.replace(/\s+/g, '_').toLowerCase() || 'covenant';
+        const filename = `${covenantName}_measurements_${timestamp}.csv`;
+
+        exportToCSV(measurements, columns, filename);
+    };
+
     return (
         <Layout
             title={covenant.covenant_name}
             actions={
-                <Button
-                    variant="primary"
-                    size="sm"
-                    onClick={() => setIsMeasurementModalOpen(true)}
-                >
-                    <Plus className="w-4 h-4 mr-2" />
-                    Add Measurement
-                </Button>
+                <div className="flex gap-3">
+                    <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={handleExportMeasurements}
+                        disabled={!measurements || measurements.length === 0}
+                    >
+                        <Download className="w-4 h-4 mr-2" />
+                        Export
+                    </Button>
+                    <Button
+                        variant="primary"
+                        size="sm"
+                        onClick={() => setIsMeasurementModalOpen(true)}
+                    >
+                        <Plus className="w-4 h-4 mr-2" />
+                        Add Measurement
+                    </Button>
+                </div>
             }
         >
             <Link

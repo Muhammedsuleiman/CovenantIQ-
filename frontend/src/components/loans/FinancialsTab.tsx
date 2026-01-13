@@ -1,14 +1,20 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { format } from 'date-fns';
+import { Plus } from 'lucide-react';
 import api from '../../lib/api';
 import type { BorrowerFinancial } from '../../types';
+import { Button } from '../ui/Button';
+import { AddFinancialModal } from './AddFinancialModal';
 
 interface FinancialsTabProps {
     loanId: string;
 }
 
 export function FinancialsTab({ loanId }: FinancialsTabProps) {
-    const { data: financials, isLoading } = useQuery<BorrowerFinancial[]>({
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+    const { data: financials, isLoading, refetch } = useQuery<BorrowerFinancial[]>({
         queryKey: ['loan-financials', loanId],
         queryFn: async () => {
             const res = await api.get(`/api/loans/${loanId}/financials`);
@@ -37,15 +43,47 @@ export function FinancialsTab({ loanId }: FinancialsTabProps) {
 
     if (!financials || financials.length === 0) {
         return (
-            <div className="text-center py-12 bg-gray-50 rounded-lg border border-dashed border-gray-300">
-                <p className="text-gray-500 mb-2">No financial data available</p>
-                <p className="text-xs text-gray-400">Financial metrics will appear here once uploaded</p>
-            </div>
+            <>
+                <div className="text-center py-12 bg-gray-50 rounded-lg border border-dashed border-gray-300">
+                    <p className="text-gray-500 mb-3">No financial data available</p>
+                    <p className="text-xs text-gray-400 mb-4">Financial metrics will appear here once uploaded</p>
+                    <Button
+                        variant="primary"
+                        size="sm"
+                        onClick={() => setIsModalOpen(true)}
+                    >
+                        <Plus className="w-4 h-4 mr-2" />
+                        Upload Financials
+                    </Button>
+                </div>
+
+                <AddFinancialModal
+                    isOpen={isModalOpen}
+                    onClose={() => setIsModalOpen(false)}
+                    onSuccess={() => {
+                        refetch();
+                    }}
+                    loanId={loanId}
+                />
+            </>
         );
     }
 
     return (
         <div className="space-y-6">
+            {/* Header with Upload Button */}
+            <div className="flex justify-between items-center">
+                <h3 className="text-lg font-semibold text-black">Financial Data</h3>
+                <Button
+                    variant="primary"
+                    size="sm"
+                    onClick={() => setIsModalOpen(true)}
+                >
+                    <Plus className="w-4 h-4 mr-2" />
+                    Upload Financials
+                </Button>
+            </div>
+
             {/* Financial Metrics Table */}
             <div className="bg-white border border-gray-200 rounded-lg overflow-hidden">
                 <div className="overflow-x-auto">
@@ -134,6 +172,16 @@ export function FinancialsTab({ loanId }: FinancialsTabProps) {
                     </div>
                 </div>
             )}
+
+            {/* Add Financial Modal */}
+            <AddFinancialModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                onSuccess={() => {
+                    refetch();
+                }}
+                loanId={loanId}
+            />
         </div>
     );
 }
