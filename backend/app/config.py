@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     
     # Anthropic API
-    ANTHROPIC_API_KEY: str
+    ANTHROPIC_API_KEY: str = "sk-ant-dummy-key"
     ANTHROPIC_MODEL: str = "claude-3-haiku-20240307"
     
     # File Upload
@@ -37,6 +37,7 @@ class Settings(BaseSettings):
     
     class Config:
         env_file = ".env"
+        extra = "ignore"
     
     @property
     def cors_origins_list(self) -> List[str]:

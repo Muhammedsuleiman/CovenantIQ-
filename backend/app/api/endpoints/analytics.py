@@ -266,7 +266,7 @@ def get_portfolio_trends(
     current_period = []
     previous_period = []
 
-    for i in range(12, -1, -1):
+    for i in range(24, -1, -1):
         month_date = now - relativedelta(months=i)
         month_label = month_date.strftime('%b')
         months.append(month_label)

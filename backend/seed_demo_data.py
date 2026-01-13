@@ -12,9 +12,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from sqlalchemy.orm import Session
 from app.database import SessionLocal, engine
-from app.models.loan_agreement import LoanAgreement
-from app.models.covenant import Covenant
-from app.models.covenant_measurement import CovenantMeasurement
+from app.models.loan import LoanAgreement
+from app.models.covenant import Covenant, CovenantMeasurement
 from app.models.borrower_financials import BorrowerFinancial
 from app.models.alert import Alert
 
@@ -40,12 +39,12 @@ def seed_demo_data(user_email: str):
             user_id=user.id,
             title="TechCorp Manufacturing Senior Facility",
             borrower_name="TechCorp Manufacturing Ltd",
-            lender="Global Finance Partners",
+
             loan_amount=Decimal("25000000"),
             currency="EUR",
             origination_date=date(2023, 6, 1),
             maturity_date=date(2028, 6, 1),
-            interest_rate=Decimal("4.25"),
+
             status="compliant",
             ai_extraction_status="completed"
         )
@@ -73,12 +72,12 @@ def seed_demo_data(user_email: str):
         cov1_1 = Covenant(
             loan_agreement_id=loan1.id,
             covenant_type="financial",
-            name="Debt Service Coverage Ratio",
+            covenant_name="Debt Service Coverage Ratio",
             description="Maintain DSCR of at least 2.0x",
             threshold_value=Decimal("2.0"),
             threshold_operator="greater_or_equal",
-            measurement_frequency="quarterly",
-            status="compliant"
+            frequency="quarterly",
+
         )
         db.add(cov1_1)
         db.flush()
@@ -102,12 +101,12 @@ def seed_demo_data(user_email: str):
         cov1_2 = Covenant(
             loan_agreement_id=loan1.id,
             covenant_type="financial",
-            name="Total Leverage Ratio",
+            covenant_name="Total Leverage Ratio",
             description="Total Debt / EBITDA not to exceed 3.0x",
             threshold_value=Decimal("3.0"),
             threshold_operator="less_or_equal",
-            measurement_frequency="quarterly",
-            status="compliant"
+            frequency="quarterly",
+
         )
         db.add(cov1_2)
         db.flush()
@@ -136,12 +135,12 @@ def seed_demo_data(user_email: str):
             user_id=user.id,
             title="GreenTech Solutions Sustainability-Linked Loan",
             borrower_name="GreenTech Solutions Ltd",
-            lender="Sustainable Finance Corp",
+
             loan_amount=Decimal("15000000"),
             currency="GBP",
             origination_date=date(2023, 9, 1),
             maturity_date=date(2028, 9, 1),
-            interest_rate=Decimal("3.85"),
+
             status="warning",
             ai_extraction_status="completed"
         )
@@ -169,12 +168,12 @@ def seed_demo_data(user_email: str):
         cov2_1 = Covenant(
             loan_agreement_id=loan2.id,
             covenant_type="financial",
-            name="Debt Service Coverage Ratio",
+            covenant_name="Debt Service Coverage Ratio",
             description="Maintain DSCR of at least 1.5x",
             threshold_value=Decimal("1.5"),
             threshold_operator="greater_or_equal",
-            measurement_frequency="quarterly",
-            status="warning"
+            frequency="quarterly",
+
         )
         db.add(cov2_1)
         db.flush()
@@ -197,7 +196,7 @@ def seed_demo_data(user_email: str):
 
         # Create predictive alert for DSCR
         alert2_1 = Alert(
-            user_id=user.id,
+
             covenant_id=cov2_1.id,
             loan_agreement_id=loan2.id,
             alert_type="predictive",
@@ -212,12 +211,12 @@ def seed_demo_data(user_email: str):
         cov2_2 = Covenant(
             loan_agreement_id=loan2.id,
             covenant_type="esg_environmental",
-            name="Renewable Energy Target",
+            covenant_name="Renewable Energy Target",
             description="Maintain at least 50% renewable energy usage",
             threshold_value=Decimal("50"),
             threshold_operator="greater_or_equal",
-            measurement_frequency="quarterly",
-            status="warning",
+            frequency="quarterly",
+
             esg_category="environmental"
         )
         db.add(cov2_2)
@@ -242,12 +241,12 @@ def seed_demo_data(user_email: str):
         cov2_3 = Covenant(
             loan_agreement_id=loan2.id,
             covenant_type="esg_environmental",
-            name="Carbon Emissions Reduction",
+            covenant_name="Carbon Emissions Reduction",
             description="Reduce emissions to ≤3,500 tonnes CO2e by 2026",
             threshold_value=Decimal("3500"),
             threshold_operator="less_or_equal",
-            measurement_frequency="annually",
-            status="compliant",
+            frequency="annually",
+
             esg_category="environmental"
         )
         db.add(cov2_3)
@@ -270,12 +269,12 @@ def seed_demo_data(user_email: str):
             user_id=user.id,
             title="RetailCo Enterprises Working Capital Facility",
             borrower_name="RetailCo Enterprises Inc",
-            lender="Commercial Bank PLC",
+
             loan_amount=Decimal("8000000"),
             currency="USD",
             origination_date=date(2023, 1, 15),
             maturity_date=date(2026, 1, 15),
-            interest_rate=Decimal("6.75"),
+
             status="breach",
             ai_extraction_status="completed"
         )
@@ -303,12 +302,12 @@ def seed_demo_data(user_email: str):
         cov3_1 = Covenant(
             loan_agreement_id=loan3.id,
             covenant_type="financial",
-            name="Current Ratio",
+            covenant_name="Current Ratio",
             description="Maintain Current Ratio ≥ 1.5",
             threshold_value=Decimal("1.5"),
             threshold_operator="greater_or_equal",
-            measurement_frequency="quarterly",
-            status="breach"
+            frequency="quarterly",
+
         )
         db.add(cov3_1)
         db.flush()
@@ -330,7 +329,7 @@ def seed_demo_data(user_email: str):
 
         # Create breach alert
         alert3_1 = Alert(
-            user_id=user.id,
+
             covenant_id=cov3_1.id,
             loan_agreement_id=loan3.id,
             alert_type="breach",
@@ -345,12 +344,12 @@ def seed_demo_data(user_email: str):
         cov3_2 = Covenant(
             loan_agreement_id=loan3.id,
             covenant_type="financial",
-            name="Minimum Cash Balance",
+            covenant_name="Minimum Cash Balance",
             description="Maintain minimum cash reserves of $1,000,000",
             threshold_value=Decimal("1000000"),
             threshold_operator="greater_or_equal",
-            measurement_frequency="monthly",
-            status="breach"
+            frequency="monthly",
+
         )
         db.add(cov3_2)
         db.flush()
@@ -364,7 +363,7 @@ def seed_demo_data(user_email: str):
 
         # Create breach alert
         alert3_2 = Alert(
-            user_id=user.id,
+
             covenant_id=cov3_2.id,
             loan_agreement_id=loan3.id,
             alert_type="breach",

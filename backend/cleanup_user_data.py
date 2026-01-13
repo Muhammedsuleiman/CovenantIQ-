@@ -7,7 +7,7 @@ from psycopg2.extras import RealDictCursor
 
 # Production database connection
 DATABASE_URL = "postgresql://postgres:awNZpfEFWbgiqdsnNbQDQnhnNyCtcWXK@nozomi.proxy.rlwy.net:14354/railway"
-USER_EMAIL = "dolagoke21@gmail.com"
+USER_EMAIL = "demo@covenantiq.com"
 
 def cleanup_user_data():
     print(f"Connecting to production database...")
