@@ -11,6 +11,7 @@ import './index.css';
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Loans = lazy(() => import('./pages/Loans'));
 const LoanDetail = lazy(() => import('./pages/LoanDetail'));
+const CovenantDetail = lazy(() => import('./pages/CovenantDetail'));
 const Alerts = lazy(() => import('./pages/Alerts'));
 const Settings = lazy(() => import('./pages/Settings'));
 
@@ -82,6 +83,14 @@ function App() {
                 element={
                   <ProtectedRoute>
                     <LoanDetail />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/covenants/:covenantId"
+                element={
+                  <ProtectedRoute>
+                    <CovenantDetail />
                   </ProtectedRoute>
                 }
               />

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ChevronDown, TrendingUp, AlertTriangle, Plus } from 'lucide-react';
+import { ChevronDown, TrendingUp, AlertTriangle, Plus, ExternalLink } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
 import { ESGCategoryBadge } from '../ui/ESGBadge';
@@ -76,20 +77,34 @@ export function CovenantRow({ covenant }: CovenantRowProps) {
             {/* Expanded Content */}
             {expanded && (
                 <div className="mt-6 pt-6 border-t border-gray-100 cursor-default" onClick={e => e.stopPropagation()}>
-                    {/* Add Measurement Button */}
+                    {/* Actions */}
                     <div className="mb-6 flex justify-between items-center">
                         <h4 className="text-sm font-semibold text-black">Covenant Details</h4>
-                        <Button
-                            variant="primary"
-                            size="sm"
-                            onClick={(e) => {
-                                e.stopPropagation();
-                                setIsMeasurementModalOpen(true);
-                            }}
-                        >
-                            <Plus className="w-4 h-4 mr-2" />
-                            Add Measurement
-                        </Button>
+                        <div className="flex gap-2">
+                            <Link
+                                to={`/covenants/${covenant.id}`}
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                <Button
+                                    variant="secondary"
+                                    size="sm"
+                                >
+                                    <ExternalLink className="w-4 h-4 mr-2" />
+                                    View Full History
+                                </Button>
+                            </Link>
+                            <Button
+                                variant="primary"
+                                size="sm"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    setIsMeasurementModalOpen(true);
+                                }}
+                            >
+                                <Plus className="w-4 h-4 mr-2" />
+                                Add Measurement
+                            </Button>
+                        </div>
                     </div>
 
                     <div className="grid grid-cols-3 gap-8">
