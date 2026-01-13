@@ -22,9 +22,9 @@ export default function Dashboard() {
 
     // Fetch portfolio summary
     const { data: summary } = useQuery<PortfolioSummary>({
-        queryKey: ['portfolio-summary'],
+        queryKey: ['portfolio-summary', selectedPeriod],
         queryFn: async () => {
-            const res = await api.get('/api/analytics/portfolio-summary');
+            const res = await api.get(`/api/analytics/portfolio-summary?period=${selectedPeriod}`);
             return res.data;
         },
     });
@@ -49,27 +49,27 @@ export default function Dashboard() {
 
     // Fetch portfolio value
     const { data: portfolioValue } = useQuery<PortfolioValueResponse>({
-        queryKey: ['portfolio-value'],
+        queryKey: ['portfolio-value', selectedPeriod],
         queryFn: async () => {
-            const res = await api.get('/api/analytics/portfolio-value');
+            const res = await api.get(`/api/analytics/portfolio-value?period=${selectedPeriod}`);
             return res.data;
         },
     });
 
     // Fetch portfolio trends
     const { data: portfolioTrends } = useQuery<PortfolioTrendsResponse>({
-        queryKey: ['portfolio-trends'],
+        queryKey: ['portfolio-trends', selectedPeriod],
         queryFn: async () => {
-            const res = await api.get('/api/analytics/portfolio-trends');
+            const res = await api.get(`/api/analytics/portfolio-trends?period=${selectedPeriod}`);
             return res.data;
         },
     });
 
     // Fetch covenant trends
     const { data: covenantTrends } = useQuery<CovenantTrendsResponse>({
-        queryKey: ['covenant-trends'],
+        queryKey: ['covenant-trends', selectedPeriod],
         queryFn: async () => {
-            const res = await api.get('/api/analytics/covenant-trends');
+            const res = await api.get(`/api/analytics/covenant-trends?period=${selectedPeriod}`);
             return res.data;
         },
     });
