@@ -1,4 +1,4 @@
-# CovenantIQ - 3-MINUTE DEMO SCRIPT (CORRECTED)
+# Coven - 3-MINUTE DEMO SCRIPT (CORRECTED)
 ## LMA Edge Hackathon - For Banker Judges
 
 **⚠️ CRITICAL REQUIREMENTS:**
@@ -88,7 +88,7 @@ npm run dev
 
 ### **⏱️ 0:00-0:30 - Problem (30 sec - Banker Language)**
 
-**[Show blank screen or simple title slide with "CovenantIQ"]**
+**[Show blank screen or simple title slide with "Coven"]**
 
 **SCRIPT:**
 > "European banks monitor thousands of loan covenants manually. Portfolio managers spend **10+ hours per month** per analyst updating spreadsheets, tracking thresholds, hoping they don't miss a breach.
@@ -108,7 +108,7 @@ npm run dev
 **[Dashboard visible with pre-loaded data]**
 
 **SCRIPT:**
-> "CovenantIQ solves this with AI-powered covenant monitoring. Let me show you a real portfolio."
+> "Coven solves this with AI-powered covenant monitoring. Let me show you a real portfolio."
 
 **[Point to dashboard metrics]**
 
@@ -130,7 +130,7 @@ npm run dev
 **[Point to predictive alert - THIS IS YOUR DIFFERENTIATION]**
 
 **SCRIPT:**
-> "Here's the key: CovenantIQ **predicts this will breach in 45 days**. Traditional systems only alert AFTER breach. We give you advance warning - time to work with the borrower, negotiate covenant relief, accelerate a capital raise.
+> "Here's the key: Coven **predicts this will breach in 45 days**. Traditional systems only alert AFTER breach. We give you advance warning - time to work with the borrower, negotiate covenant relief, accelerate a capital raise.
 >
 > **One prevented breach saves €500,000 to €5 million in restructuring costs.**"
 
@@ -179,9 +179,9 @@ npm run dev
 **SCRIPT:**
 > "Built specifically for LMA-standard loan agreements and European banks. Purpose-built for EUR and GBP facilities, sustainability-linked loans, and EU compliance requirements.
 >
-> We're CovenantIQ - **predictive covenant intelligence for Europe**. Thank you."
+> We're Coven - **predictive covenant intelligence for Europe**. Thank you."
 
-**[Fade to black or end screen with "CovenantIQ" logo/text]**
+**[Fade to black or end screen with "Coven" logo/text]**
 
 **💡 TIP:** Don't mention "built in 48 hours" - judges don't care about build time, they care about business value
 
@@ -376,7 +376,7 @@ npm run dev
 
 ```
 ┌─────────────────────────────────────────────────┐
-│ CovenantIQ - 3 Minute Demo Quick Reference      │
+│ Coven - 3 Minute Demo Quick Reference      │
 ├─────────────────────────────────────────────────┤
 │ 0:00-0:30 │ PROBLEM                            │
 │           │ "10+ hours/month manually tracking" │

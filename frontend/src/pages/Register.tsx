@@ -67,7 +67,7 @@ export default function Register() {
                 <div className="text-center mb-8">
                     <div className="inline-flex items-center gap-2 mb-3">
                         <TrendingUp className="w-8 h-8" />
-                        <h1 className="text-2xl font-bold">CovenantIQ</h1>
+                        <h1 className="text-2xl font-bold">Coven</h1>
                     </div>
                     <p className="text-sm text-gray-500">Create your workspace</p>
                 </div>

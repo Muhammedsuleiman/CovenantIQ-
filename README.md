@@ -1,10 +1,10 @@
-# CovenantIQ
+# Coven
 
 AI-powered loan covenant monitoring platform for European markets.
 
 ## Overview
 
-CovenantIQ automatically extracts covenants from loan agreements using AI and provides predictive analytics to warn of potential breaches 30-90 days in advance. Designed for portfolio managers, compliance officers, and risk analysts.
+Coven automatically extracts covenants from loan agreements using AI and provides predictive analytics to warn of potential breaches 30-90 days in advance. Designed for portfolio managers, compliance officers, and risk analysts.
 
 ## Key Features
 
@@ -92,7 +92,7 @@ VITE_API_URL=http://localhost:8000
 ## Project Structure
 
 ```
-CovenantIQ/
+Coven/
 ├── backend/
 │   ├── app/
 │   │   ├── api/endpoints/    # API routes

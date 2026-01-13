@@ -114,7 +114,7 @@ export default function Dashboard() {
                         <Plus className="w-8 h-8 text-gray-400" />
                     </div>
                     <h3 className="text-lg font-semibold text-black mb-2">
-                        Welcome to CovenantIQ
+                        Welcome to Coven
                     </h3>
                     <p className="text-sm text-gray-500 mb-6 text-center max-w-md">
                         Get started by uploading your first loan agreement.

@@ -25,7 +25,7 @@ function Sidebar() {
             <Link
                 to="/"
                 className="mb-8 p-2 rounded-lg hover:bg-gray-100 transition-colors group"
-                title="CovenantIQ"
+                title="Coven"
             >
                 <TrendingUp className="w-6 h-6 text-black" />
             </Link>

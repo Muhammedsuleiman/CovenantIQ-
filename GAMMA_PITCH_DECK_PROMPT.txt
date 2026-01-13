@@ -1,0 +1,112 @@
+Create a 6-slide investor-style pitch deck for "CovenantIQ - ESG Covenant Intelligence for European Banks"
+
+TARGET AUDIENCE: Non-technical banking executives and loan market professionals judging the LMA Edge Hackathon
+
+TONE: Professional, data-driven, investor-focused. Emphasize commercial viability and market opportunity.
+
+DESIGN: Clean, modern, professional. Blue/green color scheme (sustainability colors). Minimal text, maximum impact. Large bold numbers for key metrics.
+
+---
+
+SLIDE 1: TITLE
+Title: CovenantIQ
+Subtitle: ESG Covenant Intelligence for European Sustainability-Linked Loans
+Tagline: Making ESG compliance effortless for Europe's €500B+ green lending market
+Bottom right: Built for LMA Edge Hackathon 2025
+
+---
+
+SLIDE 2: THE PROBLEM
+Header: European Banks Face an ESG Compliance Crisis
+
+Bullet points:
+• €500+ billion in sustainability-linked loans issued annually in Europe
+• Banks track ESG covenants (carbon reduction, renewable energy, diversity) manually in spreadsheets
+• 10+ hours per month per analyst spent on manual covenant tracking
+• No audit trail for EU regulators
+• High risk of missed ESG commitments = reputational damage + regulatory penalties
+
+Visual: Icons showing spreadsheets, clocks, warning signs to represent manual work and risk
+
+---
+
+SLIDE 3: THE SOLUTION
+Header: AI-Powered ESG Covenant Intelligence
+
+Left column - How it works:
+• AI extracts ESG covenants from PDF loan agreements in 30 seconds
+• Automatic categorization: Environmental, Social, Governance
+• Predictive breach alerts ("breach in 45 days")
+• Built for LMA-standard agreements
+• No borrower integration required
+
+Right column - Key benefits:
+• 85% time reduction (10 hours → 90 minutes)
+• 50% faster deployment vs. legacy systems
+• ESG-native, not bolted on
+• Full regulatory audit trail
+
+Visual: Before/after comparison or simple product workflow diagram
+
+---
+
+SLIDE 4: MARKET OPPORTUNITY & COMPETITIVE EDGE
+Header: Massive Market, Clear Differentiation
+
+Left side - Market Metrics (large bold numbers):
+€500B+ European sustainability-linked loan market
+40% annual growth rate
+2,000+ banks issuing ESG facilities
+15,000 LMA member institutions
+90% still using manual spreadsheets
+
+Right side - Competitive Comparison Table:
+
+Feature | Existing Tools | CovenantIQ
+Setup | Manual + borrower integration | AI extraction from PDFs
+Deployment | 4-6 weeks | 30 seconds per loan
+ESG | Generic bolt-on | ESG-native
+Market | US middle-market | European ESG loans
+
+Bottom text: "First-mover in European ESG covenant intelligence - no direct competition in this segment"
+
+---
+
+SLIDE 5: BUSINESS MODEL & IMPACT
+Header: Compelling ROI & Scalable Economics
+
+Left column - Pricing & Revenue:
+• SaaS model: €500-2,000 per portfolio manager per month
+• Target: 2,000 European banks managing ESG facilities
+• Potential ARR: €24M+ at scale
+• Distribution: LMA partnership for member access
+
+Right column - Customer Value (with icons):
+TIME: 85% reduction in manual work
+COST: 1 FTE saved per 50 loans
+RISK: €500K-5M saved per prevented breach
+COMPLIANCE: Full ESG audit trail for regulators
+
+Bottom text: "One prevented breach pays for 5+ years of subscription"
+
+---
+
+SLIDE 6: ALIGNMENT WITH LMA MISSION & VISION
+Header: Supporting LMA's Vision for Sustainable Lending
+
+Top section - LMA Mission Alignment:
+✓ SUSTAINABILITY: ESG covenant tracking built-in
+✓ TRANSPARENCY: Automated reporting and audit trails
+✓ EFFICIENCY: 85% time savings in covenant monitoring
+✓ LIQUIDITY: Faster ESG compliance = more confident lending
+
+Quote box: "Directly supports LMA's mission to advance sustainability, transparency, and efficiency in European lending markets"
+
+Bottom section - Go-to-Market:
+Q1 2026: Beta with 10 European banks
+Q2 2026: LMA partnership for distribution
+2027: Expand across LMA regions (Europe, Middle East, Africa)
+
+Vision: "Become the standard for ESG covenant intelligence across all LMA markets"
+
+Bottom: Working prototype built in 48 hours. Ready to transform ESG lending compliance.

@@ -1,5 +1,9 @@
-# CovenantIQ - COMPLETE DEMO SCRIPT
-## Step-by-Step Guide for Hackathon Video Submission
+# CovenantIQ - DEMO SCRIPT (3 MINUTES)
+## LMA Edge Hackathon Video Submission
+
+**⚠️ CRITICAL: Video must be ~3 MINUTES (not 5!)**
+**🎯 Audience: Non-technical bankers from financial institutions**
+**📊 Judging: Design, Impact, Quality of Idea, Market Opportunity**
 
 ---
 

@@ -28,7 +28,7 @@ logger.info("Database tables created")
 # Initialize FastAPI app
 app = FastAPI(
     title=settings.APP_NAME,
-    description="CovenantIQ - AI-powered loan covenant monitoring platform for European markets",
+    description="Coven - ESG Covenant Intelligence for European Banks",
     version="1.0.0",
     docs_url="/docs" if settings.DEBUG else None,
     redoc_url="/redoc" if settings.DEBUG else None
@@ -71,7 +71,7 @@ def health_check():
 def root():
     """Root endpoint"""
     return {
-        "message": "CovenantIQ API - AI-Powered Loan Covenant Monitoring",
+        "message": "Coven API - ESG Covenant Intelligence for European Banks",
         "version": "1.0.0",
         "docs": "/docs" if settings.DEBUG else "Documentation disabled in production"
     }
