@@ -1,0 +1,17 @@
+🚨 IMPORTANT: CORRECT LOGIN CREDENTIALS
+======================================
+
+Use these credentials for your demo:
+
+Email: demo@coven.online
+Password: demo123
+
+(NOT demo@covenantiq.com!)
+
+Your data is perfect and matches the script exactly:
+- 3 loans (TechCorp, GreenTech, RetailCo)
+- GreenTech has DSCR declining: 1.9 → 1.7 → 1.6 → 1.52
+- 3 alerts including "Predicted Covenant Breach - DSCR Declining"
+
+Everything else in DEMO_SCRIPT_WORD_FOR_WORD.md is correct!
+Just use demo@coven.online when logging in.
